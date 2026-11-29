@@ -643,17 +643,14 @@
     /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
       .hero-scroll-track {
-        height: auto;
-      }
-
-      .hero-sticky-wrapper {
-        position: static;
-        height: auto;
+        height: 210vh;
       }
 
       .hero {
         grid-template-columns: 1fr;
+        gap: 1.25rem;
         text-align: center;
+        padding: 1rem var(--pad);
       }
 
       .hero-left,
@@ -661,62 +658,78 @@
         text-align: center;
       }
 
-      .hero-left p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
+      .hero-one-line {
+        font-size: clamp(1.35rem, 6vw, 1.85rem);
       }
 
       .hero-right {
-        max-width: 420px;
+        max-width: 340px;
         margin: 0 auto;
       }
 
-      .hero-typed-wrap {
-        display: none;
-      }
-
-      .hero-one-line {
-        white-space: normal;
+      .hero-typed-line {
+        font-size: clamp(1.4rem, 6.2vw, 2rem);
       }
 
       .proof-scroll-track {
-        height: auto;
+        height: 220vh;
       }
 
-      .proof-sticky-stage {
-        position: static;
-        height: auto;
+      .proof-section {
+        padding: 1rem var(--pad);
+      }
+
+      .proof-label {
+        margin-bottom: 0.9rem;
+      }
+
+      .proof-list li {
+        padding: 0.72rem 0;
+        font-size: clamp(0.86rem, 3.5vw, 1.02rem);
+        line-height: 1.38;
+        gap: 0.35rem;
+      }
+
+      .pill {
+        font-size: 0.74rem;
+        padding: 0.14rem 0.55rem;
       }
 
       .features-scroll-track {
-        height: auto;
+        height: 250vh;
       }
 
-      .features-sticky-stage {
-        position: static;
-        height: auto;
+      .features-label {
+        margin-bottom: 0.9rem;
       }
 
       .features-deck {
-        height: auto;
-        overflow: visible;
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
+        height: clamp(390px, 66vh, 490px);
       }
 
       .feature-row {
-        position: static;
         grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        align-content: start;
+      }
+
+      .feature-heading {
+        grid-column: 1;
+        margin-bottom: 0.4rem;
+        font-size: 1.4rem;
+      }
+
+      .feature-body {
+        font-size: 0.88rem;
       }
 
       .feature-img {
         grid-column: 1;
-        grid-row: auto;
+        grid-row: 3;
+        aspect-ratio: 16/9;
+        max-height: 165px;
       }
 
       .integrations-section {
@@ -985,25 +998,12 @@
         if (!proofItems || !proofItems.length) return;
         var bestIdx = -1;
 
-        if (proofTrack && window.innerWidth > 768) {
+        if (proofTrack) {
           var pRect = proofTrack.getBoundingClientRect();
           var pScrollable = Math.max(1, proofTrack.offsetHeight - window.innerHeight);
           var pp = clamp01(-pRect.top / pScrollable);
           if (pRect.top <= window.innerHeight * 0.5 && pRect.bottom >= 0) {
             bestIdx = Math.min(proofItems.length - 1, Math.floor(pp * proofItems.length));
-          }
-        } else {
-          var focusY = window.innerHeight * 0.48;
-          var bestDist = Infinity;
-          for (var i = 0; i < proofItems.length; i++) {
-            var itemRect = proofItems[i].getBoundingClientRect();
-            if (itemRect.bottom < 0 || itemRect.top > window.innerHeight) continue;
-            var centerY = itemRect.top + itemRect.height * 0.5;
-            var dist = Math.abs(centerY - focusY);
-            if (dist < bestDist) {
-              bestDist = dist;
-              bestIdx = i;
-            }
           }
         }
 
@@ -1014,14 +1014,6 @@
 
       function updateFeaturesDeck() {
         if (!featuresTrack || !featureCards || !featureCards.length) return;
-        if (window.innerWidth <= 768) {
-          for (var i = 0; i < featureCards.length; i++) {
-            featureCards[i].style.transform = "";
-            featureCards[i].style.opacity = "";
-            featureCards[i].style.zIndex = "";
-          }
-          return;
-        }
 
         var fRect = featuresTrack.getBoundingClientRect();
         var fScrollable = Math.max(1, featuresTrack.offsetHeight - window.innerHeight);
@@ -1058,24 +1050,6 @@
         ticking = false;
         updateProofHighlight();
         updateFeaturesDeck();
-
-        if (window.innerWidth <= 768) {
-          heroLeft.style.opacity = "";
-          heroLeft.style.transform = "";
-          if (heroRightText) {
-            heroRightText.style.opacity = "";
-            heroRightText.style.transform = "";
-          }
-          heroRight.style.clipPath = "";
-          heroRight.style.transform = "";
-          heroRight.style.opacity = "";
-          if (heroTypedWrap) {
-            heroTypedWrap.style.opacity = "0";
-          }
-          proofSection.style.opacity = "";
-          proofSection.style.transform = "";
-          return;
-        }
 
         var rect = track.getBoundingClientRect();
         var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
