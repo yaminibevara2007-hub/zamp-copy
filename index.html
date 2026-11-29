@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labs — AI Employees for Finance</title>
+  <link rel="stylesheet" href="zamp-logo.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --max: 1160px;
+      --pad: clamp(1.25rem, 5%, 5rem);
+      --gray: #6b7280;
+      --border: #e5e7eb;
+      --accent: #7c3aed;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fff;
+      color: #111;
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─── */
+    nav.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--pad);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.875rem;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: #111;
+    }
+
+    .nav-cta {
+      background: #111;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* ─── HERO SCROLL WRAPPER ─── */
+    .hero-scroll-track {
+      height: 240vh;
+      position: relative;
+    }
+
+    .hero-sticky-wrapper {
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2rem var(--pad);
+      display: grid;
+      grid-template-columns: 1fr minmax(380px, 560px) 1fr;
+      gap: clamp(1.5rem, 3vw, 3rem);
+      align-items: center;
+      width: 100%;
+      position: relative;
+    }
+
+    .hero-one-line {
+      font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    .hero-one-line em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-left {
+      text-align: right;
+      will-change: opacity, transform;
+    }
+
+    .hero-right-text {
+      text-align: left;
+      will-change: opacity, transform;
+    }
+
+    .hero-typed-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 var(--pad);
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .hero-typed-line {
+      font-size: clamp(1.75rem, 3.8vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: #111;
+      max-width: 780px;
+    }
+
+    .hero-typed-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.95em;
+      background: var(--accent);
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      animation: heroCursorBlink 0.75s steps(1) infinite;
+    }
+
+    @keyframes heroCursorBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #f3f4f6;
+      color: var(--gray);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1,
+    .hero-side-title {
+      font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em,
+    .hero-side-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 0.98rem;
+      max-width: 320px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-left p {
+      margin-left: auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #111;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-secondary {
+      color: #111;
+      font-size: 0.95rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-right {
+      background: linear-gradient(135deg, #2d1b6e 0%, #c4b5fd 100%);
+      border-radius: 22px;
+      aspect-ratio: 5/4;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transform-origin: center center;
+      will-change: transform, opacity, clip-path;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 100px;
+      padding: 0.5rem 1.1rem;
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 500;
+      will-change: opacity, transform;
+    }
+
+    /* ─── PROOF LIST ─── */
+    .proof-scroll-track {
+      height: 240vh;
+      position: relative;
+      border-top: 1px solid var(--border);
+    }
+
+    .proof-sticky-stage {
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .proof-section {
+      padding: 2rem var(--pad);
+      max-width: var(--max);
+      width: 100%;
+      margin: 0 auto;
+      will-change: opacity, transform;
+    }
+
+    .proof-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+
+    .proof-list {
+      list-style: none;
+    }
+
+    .proof-list li {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      color: #b0b5bd;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      line-height: 1.5;
+      transition: color 0.25s ease;
+    }
+
+    .proof-list li.active {
+      color: #111111;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #f3f4f6;
+      border-radius: 100px;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #9ca3af;
+      white-space: nowrap;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .proof-list li.active .pill {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .proof-list li.active .pill.blue {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .proof-list li.active .pill.sky {
+      background: #38bdf8;
+      color: #ffffff;
+    }
+
+    .proof-list li.active .pill.purple {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    .proof-list li.active .pill.green {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    /* ─── FEATURES ─── */
+    .features-section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 4rem var(--pad);
+      border-top: 1px solid var(--border);
+    }
+
+    .features-scroll-track {
+      height: 280vh;
+      position: relative;
+    }
+
+    .features-sticky-stage {
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .features-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .features-deck {
+      position: relative;
+      width: 100%;
+      height: clamp(360px, 58vh, 460px);
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .feature-row {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      will-change: transform, opacity;
+      transform-origin: center top;
+    }
+
+    .feature-eyebrow {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.4;
+    }
+
+    .feature-heading {
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      grid-column: 2;
+    }
+
+    .feature-body {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .feature-body strong {
+      color: #111;
+      display: block;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+
+    .feature-img {
+      border-radius: 14px;
+      aspect-ratio: 4/3;
+      width: 100%;
+      background: linear-gradient(135deg, #fce4ec 0%, #c4b5fd 100%);
+      grid-column: 3;
+      grid-row: 1 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-img.blue-grad {
+      background: linear-gradient(135deg, #dbeafe 0%, #818cf8 100%);
+    }
+
+    /* ─── INTEGRATIONS ─── */
+    .integrations-section {
+      border-top: 1px solid var(--border);
+      padding: 5rem var(--pad);
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .integrations-visual {
+      position: relative;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .puzzle-shape {
+      width: 55%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #2d1b6e 0%, #7c3aed 50%, #1a1a2e 100%);
+      border-radius: 24px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-orbit {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--gray);
+    }
+
+    .integrations-content h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      color: var(--gray);
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: #9ca3af;
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 4rem var(--pad) 3rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* CTA row above footer nav */
+    .footer-cta {
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .footer-cta p {
+      font-size: 0.95rem;
+      color: var(--gray);
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #111;
+      text-decoration: none;
+      border-bottom: 2px solid #111;
+      padding-bottom: 1px;
+    }
+
+    /* Nav columns */
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem 8%;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h3 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-col h3::before {
+      content: "•";
+      font-size: 1.1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.15s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #111;
+    }
+
+    .footer-col ul li a::after {
+      content: "→";
+      font-size: 0.85rem;
+    }
+
+    /* Animated labs logo */
+    .footer-logo-area {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Bottom bar */
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero-scroll-track {
+        height: auto;
+      }
+
+      .hero-sticky-wrapper {
+        position: static;
+        height: auto;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-left,
+      .hero-right-text {
+        text-align: center;
+      }
+
+      .hero-left p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-right {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .hero-typed-wrap {
+        display: none;
+      }
+
+      .hero-one-line {
+        white-space: normal;
+      }
+
+      .proof-scroll-track {
+        height: auto;
+      }
+
+      .proof-sticky-stage {
+        position: static;
+        height: auto;
+      }
+
+      .features-scroll-track {
+        height: auto;
+      }
+
+      .features-sticky-stage {
+        position: static;
+        height: auto;
+      }
+
+      .features-deck {
+        height: auto;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .feature-row {
+        position: static;
+        grid-template-columns: 1fr;
+      }
+
+      .feature-img {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .integrations-section {
+        grid-template-columns: 1fr;
+      }
+
+      .integrations-visual {
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="top-nav">
+    <div class="nav-logo">Labs</div>
+    <ul class="nav-links">
+      <li><a href="#">Product</a></li>
+      <li><a href="#">Customers</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <button class="nav-cta">Book Demo →</button>
+  </nav>
+
+  <!-- ═══ HERO (centered image + one-line side names + auto typing reveal) ═══ -->
+  <div class="hero-scroll-track" id="heroScrollTrack">
+    <div class="hero-sticky-wrapper">
+      <section class="hero">
+        <div class="hero-left" id="heroLeft">
+          <h1 class="hero-one-line">Autonomous <em>AI</em></h1>
+        </div>
+
+        <div class="hero-right" id="heroRight">
+          <span class="hero-pill" id="heroPill">🤖 AI employee running now…</span>
+        </div>
+
+        <div class="hero-right-text" id="heroRightText">
+          <h2 class="hero-one-line">Own the <em>work</em></h2>
+        </div>
+
+        <div class="hero-typed-wrap" id="heroTypedWrap" aria-hidden="true">
+          <div class="hero-typed-line">
+            <span id="heroTypedText"></span><span class="hero-typed-cursor"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══ SOCIAL PROOF LIST (stops when reached, steps through each row) ═══ -->
+  <div class="proof-scroll-track" id="proofScrollTrack">
+    <div class="proof-sticky-stage">
+      <section class="proof-section" id="proofSection">
+        <p class="proof-label">What our customers achieve</p>
+        <ul class="proof-list" id="proofList">
+          <li>Automated AP invoice processing across <span class="pill blue">AMGEN</span> cutting turnaround time 60%</li>
+          <li>Reduced <span class="pill">Uber Freight</span> carrier audit time from 1 day to 1 hour, 30%
+            lower cost than a BPO</li>
+          <li>Reduced HTA systematic literature reviews from 6 months to 2 weeks for a <span class="pill">Global Top 3
+              pharma</span></li>
+          <li>Filed card chargebacks in under 10 minutes at <span class="pill purple">Wio</span>, missing zero network
+            deadlines</li>
+          <li>Validating website content and tag analytics for launches across 50+ affiliates for a <span
+              class="pill sky">Global Top 5 pharma</span></li>
+          <li>Reduced <span class="pill green">🥕 instacart</span> AP approval times from 2 weeks to 2 days, automating 80%
+            of manual work</li>
+          <li>Eliminated 75% of human touchpoints in <span class="pill">⊞ block</span> accounting close process</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══ FEATURES ═══ -->
+  <section class="features-section">
+    <div class="features-scroll-track" id="featuresScrollTrack">
+      <div class="features-sticky-stage">
+        <p class="features-label">Labs' self-learning digital employees own the job</p>
+        <div class="features-deck">
+          <div class="feature-row" data-feature-card>
+            <div class="feature-eyebrow">Labs captures the tacit knowledge in your organization automatically.</div>
+            <div>
+              <h2 class="feature-heading" style="grid-column:auto">Understand</h2>
+              <p class="feature-body">
+                <strong>Labs captures the tacit knowledge in your organization automatically.</strong>
+                Labs can learn from people doing the work, historical data from your systems, process documentation, and from
+                people giving it feedback in plain English.
+              </p>
+            </div>
+            <div class="feature-img" style="background: linear-gradient(135deg, #fce4ec 0%, #c4a1d8 100%);">
+              [Knowledge graph illustration]
+            </div>
+          </div>
+
+          <div class="feature-row" data-feature-card>
+            <div class="feature-eyebrow">Labs doesn't just recommend — it redesigns workflows for you.</div>
+            <div>
+              <h2 class="feature-heading" style="grid-column:auto">Re-design</h2>
+              <p class="feature-body">
+                <strong>Workflows rebuilt from scratch, not patched.</strong>
+                Every process Labs learns is restructured for maximum automation, eliminating manual handoffs and legacy
+                bottlenecks.
+              </p>
+            </div>
+            <div class="feature-img blue-grad">[Workflow redesign illustration]</div>
+          </div>
+
+          <div class="feature-row" data-feature-card>
+            <div class="feature-eyebrow">Digital employees that execute — not just surface insights.</div>
+            <div>
+              <h2 class="feature-heading" style="grid-column:auto">Execute</h2>
+              <p class="feature-body">
+                <strong>Labs acts, not just advises.</strong>
+                Your digital employee completes the task end-to-end: navigating systems, filling forms, filing documents, and
+                escalating only true exceptions.
+              </p>
+            </div>
+            <div class="feature-img" style="background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%);">[Execution
+              illustration]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INTEGRATIONS ═══ -->
+  <section class="integrations-section">
+    <div class="integrations-visual">
+      <div class="puzzle-shape"></div>
+      <div class="logo-orbit" style="top:8%; left:38%">ORACLE</div>
+      <div class="logo-orbit" style="top:20%; left:8%">SAP</div>
+      <div class="logo-orbit" style="top:20%; right:5%">🏦</div>
+      <div class="logo-orbit" style="top:48%; left:2%">Ŵ</div>
+      <div class="logo-orbit" style="top:48%; right:2%">▶</div>
+      <div class="logo-orbit" style="bottom:14%; left:10%">salesforce</div>
+      <div class="logo-orbit" style="bottom:10%; left:38%">coupa</div>
+    </div>
+    <div class="integrations-content">
+      <h2>Labs connects to all your existing systems seamlessly</h2>
+      <ul class="check-list">
+        <li>No implementation effort from your engineering team</li>
+        <li>Works through any interface: browser, desktop, API, or SFTP</li>
+        <li>Agents navigate legacy terminals and desktop apps like a person would</li>
+        <li>Custom integrations built automatically for internal systems</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <!-- CTA above nav -->
+      <div class="footer-cta">
+        <p>VELOCITY IS SURVIVAL</p>
+        <p style="color:#111;font-size:1.05rem;margin-bottom:1rem">Hand the rest to an AI employee that runs it
+          end-to-end</p>
+        <a href="#" class="footer-cta-link">BOOK DEMO →</a>
+      </div>
+
+      <!-- Nav columns matching reference video exactly -->
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="#">Manifesto</a></li>
+            <li><a href="#">Investors</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Find Us</h3>
+          <ul>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Youtube</a></li>
+            <li><a href="#">Spotify</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- ★ Animated Labs logo — dots fly in from outside when footer scrolls into view ★ -->
+      <div class="footer-logo-area">
+        <div class="zamp-logo-wrap" data-zamp-logo role="img" aria-label="labs"></div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Labs Inc. All rights reserved.</span>
+        <span>Privacy · Terms</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="zamp-logo.js"></script>
+  <script>
+    (function () {
+      var track = document.getElementById("heroScrollTrack");
+      var heroLeft = document.getElementById("heroLeft");
+      var heroRight = document.getElementById("heroRight");
+      var heroRightText = document.getElementById("heroRightText");
+      var heroPill = document.getElementById("heroPill");
+      var heroTypedWrap = document.getElementById("heroTypedWrap");
+      var heroTypedText = document.getElementById("heroTypedText");
+      var typedPhrase = "Autonomous AI — Own the work.";
+      var typingTimer = null;
+      var hasTyped = false;
+      var proofTrack = document.getElementById("proofScrollTrack");
+      var proofSection = document.getElementById("proofSection");
+      var proofItems = document.querySelectorAll("#proofList li");
+      var featuresTrack = document.getElementById("featuresScrollTrack");
+      var featureCards = document.querySelectorAll("[data-feature-card]");
+
+      if (!track || !heroRight || !proofSection) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      var ticking = false;
+
+      function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+      }
+
+      function startTypingOnce() {
+        if (hasTyped || !heroTypedText) return;
+        hasTyped = true;
+        if (typingTimer) clearInterval(typingTimer);
+        var idx = 0;
+        heroTypedText.textContent = "";
+        typingTimer = setInterval(function () {
+          idx += 1;
+          heroTypedText.textContent = typedPhrase.slice(0, idx);
+          if (idx >= typedPhrase.length) {
+            clearInterval(typingTimer);
+            typingTimer = null;
+          }
+        }, 36);
+      }
+
+      function resetTyping() {
+        if (!hasTyped && !typingTimer) return;
+        hasTyped = false;
+        if (typingTimer) {
+          clearInterval(typingTimer);
+          typingTimer = null;
+        }
+        if (heroTypedText) heroTypedText.textContent = "";
+      }
+
+      function updateProofHighlight() {
+        if (!proofItems || !proofItems.length) return;
+        var bestIdx = -1;
+
+        if (proofTrack && window.innerWidth > 768) {
+          var pRect = proofTrack.getBoundingClientRect();
+          var pScrollable = Math.max(1, proofTrack.offsetHeight - window.innerHeight);
+          var pp = clamp01(-pRect.top / pScrollable);
+          if (pRect.top <= window.innerHeight * 0.5 && pRect.bottom >= 0) {
+            bestIdx = Math.min(proofItems.length - 1, Math.floor(pp * proofItems.length));
+          }
+        } else {
+          var focusY = window.innerHeight * 0.48;
+          var bestDist = Infinity;
+          for (var i = 0; i < proofItems.length; i++) {
+            var itemRect = proofItems[i].getBoundingClientRect();
+            if (itemRect.bottom < 0 || itemRect.top > window.innerHeight) continue;
+            var centerY = itemRect.top + itemRect.height * 0.5;
+            var dist = Math.abs(centerY - focusY);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = i;
+            }
+          }
+        }
+
+        for (var j = 0; j < proofItems.length; j++) {
+          proofItems[j].classList.toggle("active", j === bestIdx);
+        }
+      }
+
+      function updateFeaturesDeck() {
+        if (!featuresTrack || !featureCards || !featureCards.length) return;
+        if (window.innerWidth <= 768) {
+          for (var i = 0; i < featureCards.length; i++) {
+            featureCards[i].style.transform = "";
+            featureCards[i].style.opacity = "";
+            featureCards[i].style.zIndex = "";
+          }
+          return;
+        }
+
+        var fRect = featuresTrack.getBoundingClientRect();
+        var fScrollable = Math.max(1, featuresTrack.offsetHeight - window.innerHeight);
+        var fp = clamp01(-fRect.top / fScrollable);
+
+        // 3 cards => 2 transitions (0->0.5 for card 2 covering card 1, 0.5->1.0 for card 3 covering card 2)
+        var t1 = clamp01(fp / 0.5);
+        var t2 = clamp01((fp - 0.5) / 0.5);
+
+        // Card 1: visible at start, subtly scales/dims as Card 2 covers it
+        featureCards[0].style.zIndex = "1";
+        featureCards[0].style.transform = "scale(" + (1 - t1 * 0.04).toFixed(4) + ")";
+        featureCards[0].style.opacity = (1 - t1 * 0.65).toFixed(3);
+
+        // Card 2: slides up from bottom (105% -> 0%) covering Card 1, then subtly scales/dims as Card 3 covers it
+        if (featureCards[1]) {
+          featureCards[1].style.zIndex = "2";
+          var y2 = (1 - t1) * 105;
+          var s2 = 1 - t2 * 0.04;
+          featureCards[1].style.transform = "translateY(" + y2.toFixed(2) + "%) scale(" + s2.toFixed(4) + ")";
+          featureCards[1].style.opacity = (t1 > 0.005 ? 1 - t2 * 0.65 : 0).toFixed(3);
+        }
+
+        // Card 3: slides up from bottom (105% -> 0%) covering Card 2
+        if (featureCards[2]) {
+          featureCards[2].style.zIndex = "3";
+          var y3 = (1 - t2) * 105;
+          featureCards[2].style.transform = "translateY(" + y3.toFixed(2) + "%)";
+          featureCards[2].style.opacity = (t2 > 0.005 ? 1 : 0).toFixed(3);
+        }
+      }
+
+      function updateScrollEffects() {
+        ticking = false;
+        updateProofHighlight();
+        updateFeaturesDeck();
+
+        if (window.innerWidth <= 768) {
+          heroLeft.style.opacity = "";
+          heroLeft.style.transform = "";
+          if (heroRightText) {
+            heroRightText.style.opacity = "";
+            heroRightText.style.transform = "";
+          }
+          heroRight.style.clipPath = "";
+          heroRight.style.transform = "";
+          heroRight.style.opacity = "";
+          if (heroTypedWrap) {
+            heroTypedWrap.style.opacity = "0";
+          }
+          proofSection.style.opacity = "";
+          proofSection.style.transform = "";
+          return;
+        }
+
+        var rect = track.getBoundingClientRect();
+        var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        var p = clamp01(-rect.top / scrollable);
+
+        // Phase 1 (0 -> 0.52): Center image closes slowly & both side names fade out
+        var closeP = clamp01(p / 0.52);
+        var insetV = closeP * 49;
+        var insetH = closeP * 14;
+        heroRight.style.clipPath = "inset(" + insetV.toFixed(2) + "% " + insetH.toFixed(2) + "% " + insetV.toFixed(2) + "% " + insetH.toFixed(2) + "% round 22px)";
+        heroRight.style.transform = "scale(" + (1 - closeP * 0.16).toFixed(3) + ")";
+        heroRight.style.opacity = (1 - closeP).toFixed(3);
+
+        if (heroPill) {
+          var pillP = clamp01(p / 0.3);
+          heroPill.style.opacity = (1 - pillP).toFixed(3);
+          heroPill.style.transform = "scale(" + (1 - pillP * 0.15).toFixed(3) + ")";
+        }
+
+        var sideFadeP = clamp01(p / 0.45);
+        heroLeft.style.opacity = (1 - sideFadeP).toFixed(3);
+        heroLeft.style.transform = "translateY(" + (-sideFadeP * 24).toFixed(1) + "px)";
+        if (heroRightText) {
+          heroRightText.style.opacity = (1 - sideFadeP).toFixed(3);
+          heroRightText.style.transform = "translateY(" + (-sideFadeP * 24).toFixed(1) + "px)";
+        }
+
+        // Phase 2 (0.48 -> 0.88): When center image disappears, trigger automatic typing at once
+        if (heroTypedWrap && heroTypedText) {
+          if (p >= 0.48) {
+            startTypingOnce();
+          } else if (p < 0.35) {
+            resetTyping();
+          }
+          var typeShowP = clamp01((p - 0.48) / 0.08);
+          var typeFadeOutP = clamp01((p - 0.88) / 0.12);
+          heroTypedWrap.style.opacity = (typeShowP * (1 - typeFadeOutP)).toFixed(3);
+          heroTypedWrap.style.transform = "translateY(" + (-typeFadeOutP * 20).toFixed(1) + "px)";
+        }
+
+        // Phase 3 (0.78 -> 1.0): Next section opens smoothly after typing finishes
+        var openP = clamp01((p - 0.78) / 0.22);
+        proofSection.style.opacity = openP.toFixed(3);
+        proofSection.style.transform = "translateY(" + ((1 - openP) * 40).toFixed(1) + "px)";
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollEffects);
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      updateScrollEffects();
+    })();
+  </script>
+</body>
+
+</html>
