@@ -1,0 +1,164 @@
+.ihub-stage {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  background: #ffffff;
+  overflow: visible;
+}
+
+.ihub-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ihub-line-base {
+  fill: none;
+  stroke: #e5e7eb;
+  stroke-width: 0.45;
+}
+
+.ihub-line-pulse {
+  fill: none;
+  stroke-width: 0.75;
+  stroke-linecap: round;
+}
+
+.ihub-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #5424B8 0%, #873CF5 52%, #211638 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  z-index: 2;
+  overflow: hidden;
+  box-shadow:
+    0 20px 44px rgba(84, 36, 184, 0.26),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -12px 24px rgba(33, 22, 56, 0.65);
+}
+
+.ihub-center-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.24), transparent 60%);
+  pointer-events: none;
+}
+
+.ihub-center-mark {
+  width: 44%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.ihub-center-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  z-index: 1;
+}
+
+.ihub-node {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  cursor: default;
+  transition: border-color 0.2s ease, filter 0.2s ease;
+}
+
+.ihub-node:hover {
+  filter: brightness(1.03);
+}
+
+.ihub-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.ihub-brand--sap {
+  flex-direction: row;
+  gap: 3px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ihub-svg-icon {
+  width: 18px;
+  height: 12px;
+  display: block;
+}
+
+.ihub-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.ihub-textlabel {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1f2937;
+}
+
+.ihub-sublabel {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+@media (max-width: 1024px) {
+  .ihub-stage {
+    max-width: 380px;
+  }
+  .ihub-node {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ihub-stage {
+    max-width: 310px;
+  }
+  .ihub-desktop-only {
+    display: none;
+  }
+  .ihub-node {
+    width: 54px;
+    height: 54px;
+  }
+  .ihub-center-label {
+    font-size: 0.54rem;
+  }
+}

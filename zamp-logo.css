@@ -6,11 +6,11 @@
   position: relative;
   display: block;
   width: 100%;
-  max-width: 760px;
+  max-width: 1020px;
   margin: 0 auto;
   background-color: #ffffff;
-  /* Matches the 66x17 dot matrix plus generous vertical room for shatter scatter */
-  aspect-ratio: 72 / 26;
+  /* Matches the 125x17 dot matrix plus generous vertical room for shatter scatter */
+  aspect-ratio: 132 / 26;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
