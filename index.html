@@ -5,6 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Raise Labs — AI Employees for Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" />
   <link rel="stylesheet" href="zamp-logo.css" />
   <style>
     *,
@@ -28,10 +31,26 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-style: normal;
       background: #fff;
       color: #111;
       line-height: 1.6;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      font-style: italic;
     }
 
     /* ─── NAV ─── */
@@ -51,6 +70,7 @@
 
     .nav-logo {
       font-weight: 700;
+      font-style: italic;
       font-size: 1.1rem;
       letter-spacing: -0.02em;
     }
@@ -114,6 +134,7 @@
     .hero-one-line {
       font-size: clamp(1.4rem, 2.4vw, 2.2rem);
       font-weight: 700;
+      font-style: italic;
       line-height: 1.15;
       letter-spacing: -0.03em;
       white-space: nowrap;
@@ -121,7 +142,8 @@
     }
 
     .hero-one-line em {
-      font-style: normal;
+      font-style: italic;
+      font-weight: 700;
       color: var(--accent);
     }
 
@@ -152,6 +174,7 @@
     .hero-typed-line {
       font-size: clamp(1.75rem, 3.8vw, 3rem);
       font-weight: 700;
+      font-style: italic;
       letter-spacing: -0.03em;
       line-height: 1.2;
       color: #111;
@@ -198,6 +221,7 @@
     .hero-side-title {
       font-size: clamp(1.65rem, 3.1vw, 2.5rem);
       font-weight: 700;
+      font-style: italic;
       line-height: 1.12;
       letter-spacing: -0.03em;
       margin-bottom: 1rem;
@@ -205,7 +229,8 @@
 
     .hero h1 em,
     .hero-side-title em {
-      font-style: normal;
+      font-style: italic;
+      font-weight: 700;
       color: var(--accent);
     }
 
@@ -291,7 +316,8 @@
       transform: scale(1);
     }
 
-    .hero-video {
+    .hero-video,
+    .hero-photo {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -303,7 +329,8 @@
       pointer-events: none;
     }
 
-    .hero-video.is-visible {
+    .hero-video.is-visible,
+    .hero-photo.is-visible {
       opacity: 1;
     }
 
@@ -370,7 +397,8 @@
       border-radius: 100px;
       padding: 0.2rem 0.75rem;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
+      font-style: italic;
       color: #9ca3af;
       white-space: nowrap;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -464,6 +492,7 @@
     .feature-heading {
       font-size: clamp(1.6rem, 2.8vw, 2.2rem);
       font-weight: 700;
+      font-style: italic;
       letter-spacing: -0.02em;
       margin-bottom: 1rem;
       grid-column: 2;
@@ -479,6 +508,8 @@
       display: block;
       margin-bottom: 0.6rem;
       font-size: 1rem;
+      font-weight: 700;
+      font-style: italic;
     }
 
     .feature-img {
@@ -725,6 +756,8 @@
 
     .integrations-content h2 {
       font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+      font-weight: 700;
+      font-style: italic;
       letter-spacing: -0.025em;
       margin-bottom: 2rem;
       line-height: 1.2;
@@ -999,9 +1032,9 @@
     <div class="hero-sticky-wrapper">
       <section class="hero">
         <div class="hero-right" id="heroRight">
-          <video class="hero-video is-visible" autoplay muted playsinline preload="auto">
-            <source src="assets/hero-video.mp4" type="video/mp4" />
-          </video>
+          <img class="hero-photo is-visible" src="assets/hero-city.jpg" alt="London financial district street scene" />
+          <img class="hero-photo" src="assets/hero-chart.jpg" alt="Growth chart and financial analytics" />
+          <img class="hero-photo" src="assets/hero-team.jpg" alt="Modern glass office team meeting" />
           <video class="hero-video" muted playsinline preload="auto">
             <source src="assets/hero-video-2.mp4" type="video/mp4" />
           </video>
@@ -1439,45 +1472,72 @@
       window.addEventListener("resize", onScroll, { passive: true });
       updateScrollEffects();
 
-      // Ensure hero videos play muted in slow motion and crossfade seamlessly
-      var heroVideos = document.querySelectorAll("#heroRight .hero-video");
-      if (heroVideos.length) {
-        var activeVideoIdx = 0;
+      // Ensure hero video plays muted in slow motion and cycles smoothly through all hero media
+      var heroMedia = Array.prototype.slice.call(document.querySelectorAll("#heroRight .hero-video, #heroRight .hero-photo"));
+      if (heroMedia.length) {
+        var activeMediaIdx = 0;
+        var mediaTimer = null;
         var applyHeroVideoSettings = function (video) {
           video.muted = true;
           video.defaultPlaybackRate = 0.5;
           video.playbackRate = 0.5;
         };
 
-        heroVideos.forEach(function (video, idx) {
-          applyHeroVideoSettings(video);
-          video.addEventListener("loadedmetadata", function () {
-            applyHeroVideoSettings(video);
-          });
-          video.addEventListener("play", function () {
-            applyHeroVideoSettings(video);
-          });
-          video.addEventListener("ended", function () {
-            if (idx !== activeVideoIdx) return;
-            if (heroVideos.length === 1) {
-              video.currentTime = 0;
-              applyHeroVideoSettings(video);
-              video.play().catch(function () {});
-              return;
+        var showMediaAt = function (nextIdx) {
+          if (mediaTimer) {
+            clearTimeout(mediaTimer);
+            mediaTimer = null;
+          }
+          heroMedia[activeMediaIdx].classList.remove("is-visible");
+          activeMediaIdx = nextIdx % heroMedia.length;
+          var item = heroMedia[activeMediaIdx];
+          item.classList.add("is-visible");
+
+          if (item.tagName === "VIDEO") {
+            item.currentTime = 0;
+            applyHeroVideoSettings(item);
+            var playPromise = item.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(function () {});
             }
-            video.classList.remove("is-visible");
-            activeVideoIdx = (activeVideoIdx + 1) % heroVideos.length;
-            var nextVideo = heroVideos[activeVideoIdx];
-            nextVideo.currentTime = 0;
-            applyHeroVideoSettings(nextVideo);
-            nextVideo.classList.add("is-visible");
-            nextVideo.play().catch(function () {});
-          });
+          } else if (heroMedia.length > 1) {
+            mediaTimer = setTimeout(function () {
+              showMediaAt(activeMediaIdx + 1);
+            }, 3500);
+          }
+        };
+
+        heroMedia.forEach(function (item, idx) {
+          if (item.tagName === "VIDEO") {
+            applyHeroVideoSettings(item);
+            item.addEventListener("loadedmetadata", function () {
+              applyHeroVideoSettings(item);
+            });
+            item.addEventListener("play", function () {
+              applyHeroVideoSettings(item);
+            });
+            item.addEventListener("ended", function () {
+              if (idx !== activeMediaIdx) return;
+              if (heroMedia.length === 1) {
+                item.currentTime = 0;
+                applyHeroVideoSettings(item);
+                item.play().catch(function () {});
+                return;
+              }
+              showMediaAt(activeMediaIdx + 1);
+            });
+          }
         });
 
-        var firstPlay = heroVideos[0].play();
-        if (firstPlay && typeof firstPlay.catch === "function") {
-          firstPlay.catch(function () {});
+        if (heroMedia[0].tagName === "VIDEO") {
+          var firstPlay = heroMedia[0].play();
+          if (firstPlay && typeof firstPlay.catch === "function") {
+            firstPlay.catch(function () {});
+          }
+        } else if (heroMedia.length > 1) {
+          mediaTimer = setTimeout(function () {
+            showMediaAt(1);
+          }, 3500);
         }
       }
     })();
