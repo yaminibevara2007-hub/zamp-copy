@@ -59,7 +59,7 @@ export default function IntegrationHub({ className = "" }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className={`ihub-stage ${className}`} aria-label="Raise Labs enterprise integrations hub">
+    <div className={`ihub-stage ${className}`} aria-label="The Raise Labs enterprise integrations hub">
       {/* Curved SVG connection lines + glowing pulses */}
       <svg className="ihub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -117,7 +117,7 @@ export default function IntegrationHub({ className = "" }) {
           <rect x="14" y="16" width="36" height="11" rx="5.5" transform="skewX(-14)" fill="rgba(255,255,255,0.95)" />
           <rect x="18" y="36" width="36" height="11" rx="5.5" transform="skewX(-14)" fill="rgba(255,255,255,0.72)" />
         </svg>
-        <span className="ihub-center-label">RAISE LABS</span>
+        <span className="ihub-center-label">THE RAISE LABS</span>
       </motion.div>
 
       {/* Floating circular integration nodes */}

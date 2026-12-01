@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raise Labs — AI Employees for Finance</title>
+  <title>The Raise Labs — AI Employees for Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" />
   <link rel="stylesheet" href="zamp-logo.css" />
   <style>
     *,
@@ -539,6 +540,370 @@
       background: linear-gradient(135deg, #dbeafe 0%, #818cf8 100%);
     }
 
+    /* ─── WORKFLOW DOSSIER ─── */
+    .workflow-section {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .workflow-scroll-track {
+      height: 360vh;
+      position: relative;
+    }
+
+    .workflow-sticky-stage {
+      position: sticky;
+      top: 56px;
+      min-height: calc(100vh - 56px);
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2.5rem var(--pad);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .workflow-header {
+      margin-bottom: 2rem;
+    }
+
+    .workflow-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.55rem;
+    }
+
+    .workflow-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #111111;
+      margin-bottom: 0.45rem;
+    }
+
+    .workflow-subtitle {
+      font-size: 0.98rem;
+      color: var(--gray);
+    }
+
+    .workflow-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .workflow-folders {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .workflow-folder {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 16px 16px 6px 6px;
+      padding: 1.05rem 1.25rem 1.25rem;
+      position: relative;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        color 0.35s ease;
+    }
+
+    .workflow-folder[data-stage-index="0"] {
+      background: #f9fafb;
+      z-index: 1;
+    }
+
+    .workflow-folder[data-stage-index="1"] {
+      background: #f3f4f6;
+      z-index: 2;
+    }
+
+    .workflow-folder[data-stage-index="2"] {
+      background: #eceef2;
+      z-index: 3;
+    }
+
+    .workflow-folder[data-stage-index="3"] {
+      background: #e5e7eb;
+      z-index: 4;
+    }
+
+    .workflow-folder+.workflow-folder {
+      margin-top: -10px;
+    }
+
+    .workflow-folder:hover:not(.is-active) {
+      transform: translateY(-2px);
+      border-color: #d1d5db;
+    }
+
+    .workflow-folder.is-active {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(17, 17, 17, 0.16);
+      z-index: 10;
+    }
+
+    .workflow-folder-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .workflow-folder-num {
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--gray);
+      line-height: 1.1;
+      flex-shrink: 0;
+      transition: color 0.35s ease;
+    }
+
+    .workflow-folder.is-active .workflow-folder-num {
+      color: #c4b5fd;
+    }
+
+    .workflow-folder-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      font-style: italic;
+      color: #111111;
+      line-height: 1.25;
+      transition: color 0.35s ease;
+    }
+
+    .workflow-folder.is-active .workflow-folder-title {
+      color: #ffffff;
+    }
+
+    .workflow-folder-sub {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-top: 0.22rem;
+      line-height: 1.4;
+      transition: color 0.35s ease;
+    }
+
+    .workflow-folder.is-active .workflow-folder-sub {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .workflow-dossier {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(1.75rem, 3.2vw, 2.75rem);
+      box-shadow: 0 22px 54px rgba(17, 17, 17, 0.06);
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dossier-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.35rem;
+    }
+
+    .dossier-stage-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .dossier-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .dossier-body-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      flex: 1;
+    }
+
+    .dossier-heading {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #111111;
+      margin-bottom: 0.9rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dossier-heading.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dossier-desc {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #374151;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .dossier-desc.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dossier-highlight {
+      display: inline;
+      color: #111111;
+      font-weight: 700;
+      font-style: italic;
+      padding: 0.04em 0.22em 0.12em;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      background-image: linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(rgba(124, 58, 237, 0.08), rgba(124, 58, 237, 0.08));
+      background-repeat: no-repeat;
+      background-position: left bottom, left top;
+      background-size: 0% 2px, 100% 100%;
+      transition: background-size 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dossier-highlight.is-underlined {
+      background-size: 100% 2px, 100% 100%;
+    }
+
+    .dossier-deliverable {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border: 1px dashed #d1d5db;
+      border-radius: 10px;
+      background: #f9fafb;
+      font-size: 0.86rem;
+      color: var(--gray);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dossier-deliverable.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dossier-deliverable strong {
+      color: #111111;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .dossier-visual-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      border: 1px dashed #d1d5db;
+      background: #faf9ff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dossier-visual-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(18px);
+      transition: opacity 0.48s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dossier-visual-inner.is-shown {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .dossier-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dossier-placeholder {
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dossier-placeholder code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      background: #f3f4f6;
+      color: #374151;
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .dossier-heading,
+      .dossier-desc,
+      .dossier-highlight,
+      .dossier-visual-inner,
+      .dossier-deliverable,
+      .workflow-folder {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .dossier-highlight {
+        background-size: 100% 2px, 100% 100% !important;
+      }
+    }
+
     /* ─── INTEGRATIONS ─── */
     .integrations-section {
       border-top: 1px solid var(--border);
@@ -984,6 +1349,59 @@
         max-height: 165px;
       }
 
+      .workflow-scroll-track {
+        height: 290vh;
+      }
+
+      .workflow-sticky-stage {
+        padding: 1.25rem var(--pad);
+        justify-content: flex-start;
+        padding-top: 1.35rem;
+      }
+
+      .workflow-header {
+        margin-bottom: 1rem;
+      }
+
+      .workflow-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .workflow-folders {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+
+      .workflow-folder {
+        padding: 0.7rem 0.85rem;
+        border-radius: 12px;
+      }
+
+      .workflow-folder+.workflow-folder {
+        margin-top: 0;
+      }
+
+      .workflow-folder-sub {
+        display: none;
+      }
+
+      .workflow-dossier {
+        min-height: 0;
+        padding: 1.25rem;
+      }
+
+      .dossier-body-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .dossier-visual-slot {
+        aspect-ratio: 16 / 9;
+        max-height: 170px;
+      }
+
       .integrations-section {
         grid-template-columns: 1fr;
         gap: 2.5rem;
@@ -1017,7 +1435,7 @@
 
   <!-- ═══ NAVBAR ═══ -->
   <nav class="top-nav">
-    <div class="nav-logo">Raise Labs</div>
+    <div class="nav-logo">The Raise Labs</div>
     <ul class="nav-links">
       <li><a href="#">Product</a></li>
       <li><a href="#">Customers</a></li>
@@ -1078,16 +1496,16 @@
   <section class="features-section">
     <div class="features-scroll-track" id="featuresScrollTrack">
       <div class="features-sticky-stage">
-        <p class="features-label">Raise Labs' self-learning digital employees own the job</p>
+        <p class="features-label">The Raise Labs' self-learning digital employees own the job</p>
         <div class="features-deck">
           <div class="feature-row" data-feature-card>
-            <div class="feature-eyebrow">Raise Labs captures the tacit knowledge in your organization automatically.
+            <div class="feature-eyebrow">The Raise Labs captures the tacit knowledge in your organization automatically.
             </div>
             <div>
               <h2 class="feature-heading" style="grid-column:auto">Understand</h2>
               <p class="feature-body">
-                <strong>Raise Labs captures the tacit knowledge in your organization automatically.</strong>
-                Raise Labs can learn from people doing the work, historical data from your systems, process
+                <strong>The Raise Labs captures the tacit knowledge in your organization automatically.</strong>
+                The Raise Labs can learn from people doing the work, historical data from your systems, process
                 documentation, and from
                 people giving it feedback in plain English.
               </p>
@@ -1098,12 +1516,12 @@
           </div>
 
           <div class="feature-row" data-feature-card>
-            <div class="feature-eyebrow">Raise Labs doesn't just recommend — it redesigns workflows for you.</div>
+            <div class="feature-eyebrow">The Raise Labs doesn't just recommend — it redesigns workflows for you.</div>
             <div>
               <h2 class="feature-heading" style="grid-column:auto">Re-design</h2>
               <p class="feature-body">
                 <strong>Workflows rebuilt from scratch, not patched.</strong>
-                Every process Raise Labs learns is restructured for maximum automation, eliminating manual handoffs and
+                Every process The Raise Labs learns is restructured for maximum automation, eliminating manual handoffs and
                 legacy
                 bottlenecks.
               </p>
@@ -1119,7 +1537,7 @@
             <div>
               <h2 class="feature-heading" style="grid-column:auto">Execute</h2>
               <p class="feature-body">
-                <strong>Raise Labs acts, not just advises.</strong>
+                <strong>The Raise Labs acts, not just advises.</strong>
                 Your digital employee completes the task end-to-end: navigating systems, filling forms, filing
                 documents, and
                 escalating only true exceptions.
@@ -1137,7 +1555,7 @@
               <h2 class="feature-heading" style="grid-column:auto">Govern</h2>
               <p class="feature-body">
                 <strong>Verified approvals and compliance by design.</strong>
-                Raise Labs enforces spending policies, multi-currency checks, and complete audit trails automatically
+                The Raise Labs enforces spending policies, multi-currency checks, and complete audit trails automatically
                 across every transaction.
               </p>
             </div>
@@ -1150,9 +1568,98 @@
     </div>
   </section>
 
+  <!-- ═══ WORKFLOW DOSSIER ═══ -->
+  <section class="workflow-section" id="workflowSection" aria-label="Four-stage workflow">
+    <div class="workflow-scroll-track" id="workflowScrollTrack">
+      <div class="workflow-sticky-stage">
+        <div class="workflow-header">
+          <p class="workflow-eyebrow">How we work</p>
+          <h2 class="workflow-title">Four stages. One open dossier.</h2>
+          <p class="workflow-subtitle">Select a folder to open it. Every stage ends with a concrete deliverable.</p>
+        </div>
+
+        <div class="workflow-layout">
+          <div class="workflow-folders" id="workflowFolders" role="tablist" aria-label="Workflow stages">
+            <button type="button" class="workflow-folder is-active" data-stage-index="0" role="tab"
+              aria-selected="true">
+              <div class="workflow-folder-row">
+                <span class="workflow-folder-num">01</span>
+                <div>
+                  <div class="workflow-folder-title">Investigate</div>
+                  <div class="workflow-folder-sub">Understand the starting point.</div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="workflow-folder" data-stage-index="1" role="tab" aria-selected="false">
+              <div class="workflow-folder-row">
+                <span class="workflow-folder-num">02</span>
+                <div>
+                  <div class="workflow-folder-title">Prioritize</div>
+                  <div class="workflow-folder-sub">Decide what matters.</div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="workflow-folder" data-stage-index="2" role="tab" aria-selected="false">
+              <div class="workflow-folder-row">
+                <span class="workflow-folder-num">03</span>
+                <div>
+                  <div class="workflow-folder-title">Implement</div>
+                  <div class="workflow-folder-sub">Put research into practice.</div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="workflow-folder" data-stage-index="3" role="tab" aria-selected="false">
+              <div class="workflow-folder-row">
+                <span class="workflow-folder-num">04</span>
+                <div>
+                  <div class="workflow-folder-title">Evaluate &amp; Adapt</div>
+                  <div class="workflow-folder-sub">Test changes and continue learning.</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="workflow-dossier" id="workflowDossier" role="tabpanel">
+            <div class="dossier-topbar">
+              <span class="dossier-stage-label" id="dossierStageLabel">STAGE 01</span>
+              <span class="dossier-tag">DOSSIER</span>
+            </div>
+
+            <div class="dossier-body-grid">
+              <div>
+                <h3 class="dossier-heading is-shown" id="dossierHeading">Investigate</h3>
+                <p class="dossier-desc is-shown" id="dossierDesc">
+                  Study the <span class="dossier-highlight is-underlined">ideal customer profile</span>, public sources,
+                  technical foundations, and competitors.
+                </p>
+                <div class="dossier-deliverable is-shown" id="dossierDeliverable">
+                  Deliverable: <strong>Discovery baseline and evidence log.</strong>
+                </div>
+              </div>
+
+              <div class="dossier-visual-slot" aria-live="polite">
+                <div class="dossier-visual-inner is-shown" id="dossierVisualInner">
+                  <img class="dossier-img" id="dossierImg" src="/assets/workflow/investigate.jpg"
+                    alt="Investigate stage visual" style="display:none;" />
+                  <div class="dossier-placeholder" id="dossierPlaceholder">
+                    <span>Reserved stage visual</span>
+                    <code id="dossierPlaceholderPath">/assets/workflow/investigate.jpg</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══ INTEGRATIONS ═══ -->
   <section class="integrations-section">
-    <div class="integrations-visual" aria-label="Raise Labs enterprise integrations hub">
+    <div class="integrations-visual" aria-label="The Raise Labs enterprise integrations hub">
       <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="hubPulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1209,7 +1716,7 @@
           <rect x="14" y="16" width="36" height="11" rx="5.5" transform="skewX(-14)" fill="rgba(255,255,255,0.95)" />
           <rect x="18" y="36" width="36" height="11" rx="5.5" transform="skewX(-14)" fill="rgba(255,255,255,0.72)" />
         </svg>
-        <span class="hub-center-label">RAISE LABS</span>
+        <span class="hub-center-label">THE RAISE LABS</span>
       </div>
 
       <div class="hub-node" style="left:50%; top:10%; animation-delay:0s">
@@ -1260,7 +1767,7 @@
       </div>
     </div>
     <div class="integrations-content">
-      <h2>Raise Labs connects to all your existing systems seamlessly</h2>
+      <h2>The Raise Labs connects to all your existing systems seamlessly</h2>
       <ul class="check-list">
         <li>No implementation effort from your engineering team</li>
         <li>Works through any interface: browser, desktop, API, or SFTP</li>
@@ -1315,11 +1822,11 @@
 
       <!-- ★ Animated Raise Labs logo — dots fly in from outside when footer scrolls into view ★ -->
       <div class="footer-logo-area">
-        <div class="zamp-logo-wrap" data-zamp-logo role="img" aria-label="Raise Labs"></div>
+        <div class="zamp-logo-wrap" data-zamp-logo role="img" aria-label="The Raise Labs"></div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Raise Labs Inc. All rights reserved.</span>
+        <span>© 2026 The Raise Labs Inc. All rights reserved.</span>
         <span>Privacy · Terms</span>
       </div>
 
@@ -1498,7 +2005,7 @@
             applyHeroVideoSettings(item);
             var playPromise = item.play();
             if (playPromise && typeof playPromise.catch === "function") {
-              playPromise.catch(function () {});
+              playPromise.catch(function () { });
             }
           } else if (heroMedia.length > 1) {
             mediaTimer = setTimeout(function () {
@@ -1521,7 +2028,7 @@
               if (heroMedia.length === 1) {
                 item.currentTime = 0;
                 applyHeroVideoSettings(item);
-                item.play().catch(function () {});
+                item.play().catch(function () { });
                 return;
               }
               showMediaAt(activeMediaIdx + 1);
@@ -1532,7 +2039,7 @@
         if (heroMedia[0].tagName === "VIDEO") {
           var firstPlay = heroMedia[0].play();
           if (firstPlay && typeof firstPlay.catch === "function") {
-            firstPlay.catch(function () {});
+            firstPlay.catch(function () { });
           }
         } else if (heroMedia.length > 1) {
           mediaTimer = setTimeout(function () {
@@ -1540,6 +2047,219 @@
           }, 3500);
         }
       }
+    })();
+
+    (function () {
+      // Easy-to-replace stage configuration and image paths
+      var WORKFLOW_STAGES = [
+        {
+          number: "01",
+          title: "Investigate",
+          subtitle: "Understand the starting point.",
+          descriptionBefore: "Study the ",
+          highlight: "ideal customer profile",
+          descriptionAfter: ", public sources, technical foundations, and competitors.",
+          deliverable: "Discovery baseline and evidence log.",
+          image: "/assets/workflow/investigate.jpg",
+          imageAlt: "Investigate stage — ideal customer profile visual"
+        },
+        {
+          number: "02",
+          title: "Prioritize",
+          subtitle: "Decide what matters.",
+          descriptionBefore: "Identify ",
+          highlight: "technical gaps",
+          descriptionAfter: ", incomplete claims, category mismatches, and opportunities that deserve attention first.",
+          deliverable: "Prioritized research-to-action roadmap.",
+          image: "/assets/workflow/prioritize.jpg",
+          imageAlt: "Prioritize stage — technical gaps visual"
+        },
+        {
+          number: "03",
+          title: "Implement",
+          subtitle: "Put research into practice.",
+          descriptionBefore: "Turn agreed priorities into ",
+          highlight: "practical improvements",
+          descriptionAfter: " through technical fixes, structured data, documentation, and positioning updates.",
+          deliverable: "Change log and engineering-ready specifications.",
+          image: "/assets/workflow/implement.jpg",
+          imageAlt: "Implement stage — practical improvements visual"
+        },
+        {
+          number: "04",
+          title: "Evaluate & Adapt",
+          subtitle: "Test changes and continue learning.",
+          descriptionBefore: "Rerun buyer scenarios, inspect response variance, ",
+          highlight: "compare results against the baseline",
+          descriptionAfter: ", and review downstream business signals.",
+          deliverable: "Progress review and next research questions.",
+          image: "/assets/workflow/evaluate.jpg",
+          imageAlt: "Evaluate & Adapt stage — baseline comparison visual"
+        }
+      ];
+
+      var track = document.getElementById("workflowScrollTrack");
+      var folderButtons = Array.prototype.slice.call(document.querySelectorAll("#workflowFolders .workflow-folder"));
+      var stageLabelEl = document.getElementById("dossierStageLabel");
+      var headingEl = document.getElementById("dossierHeading");
+      var descEl = document.getElementById("dossierDesc");
+      var deliverableEl = document.getElementById("dossierDeliverable");
+      var visualInnerEl = document.getElementById("dossierVisualInner");
+      var imgEl = document.getElementById("dossierImg");
+      var placeholderEl = document.getElementById("dossierPlaceholder");
+      var placeholderPathEl = document.getElementById("dossierPlaceholderPath");
+
+      if (!track || !folderButtons.length || !headingEl || !descEl || !deliverableEl || !visualInnerEl) return;
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var currentStageIdx = -1;
+      var seqTimers = [];
+      var scrollTicking = false;
+      var suppressScrollUntil = 0;
+
+      function clearSequenceTimers() {
+        while (seqTimers.length) {
+          clearTimeout(seqTimers.pop());
+        }
+      }
+
+      function loadStageImage(stage) {
+        if (!imgEl || !placeholderEl || !placeholderPathEl) return;
+        placeholderPathEl.textContent = stage.image;
+        imgEl.style.display = "none";
+        placeholderEl.style.display = "flex";
+        imgEl.alt = stage.imageAlt;
+
+        imgEl.onload = function () {
+          imgEl.style.display = "block";
+          placeholderEl.style.display = "none";
+        };
+        imgEl.onerror = function () {
+          imgEl.style.display = "none";
+          placeholderEl.style.display = "flex";
+        };
+        imgEl.src = stage.image;
+      }
+
+      function activateStage(idx, forceReplay) {
+        if (idx < 0 || idx >= WORKFLOW_STAGES.length) return;
+        if (idx === currentStageIdx && !forceReplay) return;
+        currentStageIdx = idx;
+
+        var stage = WORKFLOW_STAGES[idx];
+
+        folderButtons.forEach(function (btn, bIdx) {
+          var isActive = bIdx === idx;
+          btn.classList.toggle("is-active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+
+        clearSequenceTimers();
+
+        // Reset sequential animation states before populating new content
+        headingEl.classList.remove("is-shown");
+        descEl.classList.remove("is-shown");
+        visualInnerEl.classList.remove("is-shown");
+        deliverableEl.classList.remove("is-shown");
+
+        stageLabelEl.textContent = "STAGE " + stage.number;
+        headingEl.textContent = stage.title;
+
+        descEl.textContent = "";
+        descEl.appendChild(document.createTextNode(stage.descriptionBefore));
+        var highlightSpan = document.createElement("span");
+        highlightSpan.className = "dossier-highlight";
+        highlightSpan.textContent = stage.highlight;
+        descEl.appendChild(highlightSpan);
+        descEl.appendChild(document.createTextNode(stage.descriptionAfter));
+
+        deliverableEl.textContent = "Deliverable: ";
+        var strongEl = document.createElement("strong");
+        strongEl.textContent = stage.deliverable;
+        deliverableEl.appendChild(strongEl);
+
+        loadStageImage(stage);
+
+        if (prefersReducedMotion) {
+          headingEl.classList.add("is-shown");
+          descEl.classList.add("is-shown");
+          highlightSpan.classList.add("is-underlined");
+          visualInnerEl.classList.add("is-shown");
+          deliverableEl.classList.add("is-shown");
+          return;
+        }
+
+        // Force reflow so sequential transitions restart cleanly
+        void headingEl.offsetWidth;
+
+        // 1. Heading appears
+        seqTimers.push(setTimeout(function () {
+          headingEl.classList.add("is-shown");
+        }, 20));
+
+        // 2. Description appears
+        seqTimers.push(setTimeout(function () {
+          descEl.classList.add("is-shown");
+        }, 180));
+
+        // 3. Left-to-right underline animates beneath the highlighted phrase
+        seqTimers.push(setTimeout(function () {
+          highlightSpan.classList.add("is-underlined");
+        }, 440));
+
+        // 4. After underline completes (~460ms), reveal image in reserved slot
+        seqTimers.push(setTimeout(function () {
+          visualInnerEl.classList.add("is-shown");
+        }, 900));
+
+        // 5. Reveal deliverable badge
+        seqTimers.push(setTimeout(function () {
+          deliverableEl.classList.add("is-shown");
+        }, 1180));
+      }
+
+      function updateStageFromScroll() {
+        scrollTicking = false;
+        if (Date.now() < suppressScrollUntil) return;
+
+        var rect = track.getBoundingClientRect();
+        var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        var progress = Math.max(0, Math.min(0.9999, -rect.top / scrollable));
+        var targetIdx = Math.min(WORKFLOW_STAGES.length - 1, Math.floor(progress * WORKFLOW_STAGES.length));
+
+        if (rect.top > window.innerHeight * 0.6) {
+          targetIdx = 0;
+        }
+        activateStage(targetIdx, false);
+      }
+
+      function onWorkflowScroll() {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateStageFromScroll);
+        }
+      }
+
+      folderButtons.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          suppressScrollUntil = Date.now() + 700;
+          activateStage(idx, true);
+
+          var trackTop = window.scrollY + track.getBoundingClientRect().top;
+          var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+          var targetScrollY = trackTop + ((idx + 0.12) / WORKFLOW_STAGES.length) * scrollable;
+          window.scrollTo({
+            top: Math.max(0, targetScrollY),
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+          });
+        });
+      });
+
+      window.addEventListener("scroll", onWorkflowScroll, { passive: true });
+      window.addEventListener("resize", onWorkflowScroll, { passive: true });
+
+      // Initialize Stage 01
+      activateStage(0, true);
     })();
   </script>
 </body>
