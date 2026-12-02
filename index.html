@@ -357,7 +357,7 @@
 
     /* ─── HERO SCROLL WRAPPER ─── */
     .hero-scroll-track {
-      height: 150vh;
+      height: 190vh;
       position: relative;
       width: 100%;
     }
@@ -2405,10 +2405,10 @@
       }
 
       var HEADLINE_TEXT = "Are you waiting for AI to improve your business?";
-      var INTRO_END = 0.48;
-      var TYPING_DURATION_MS = 4800;
-      var LETTER_FADE_SEC = 0.34;
-      var SCROLL_LERP = 0.09;
+      var INTRO_END = 0.34;
+      var TYPING_DURATION_MS = 3200;
+      var LETTER_FADE_SEC = 0.25;
+      var SCROLL_LERP = 0.1;
       var RAIL_LERP = 0.12;
 
       var track = document.getElementById("heroScrollTrack");
@@ -2546,19 +2546,8 @@
           }
         }
 
-        // Hold scroll at the end of hero track until typing completes, then allow moving to next section
-        var trackRect = track.getBoundingClientRect();
-        var shouldForcePin =
-          typingStarted &&
-          !typingFinished &&
-          trackRect.top <= 56 &&
-          trackRect.bottom <= vh;
-        stickyWrapper.classList.toggle("is-fixed-pin", shouldForcePin);
-
-        if (shouldForcePin && trackRect.bottom < vh - 1) {
-          var clampEndY = window.scrollY + trackRect.bottom - vh;
-          window.scrollTo(0, Math.max(0, clampEndY));
-        }
+        // Natural CSS sticky pinning with zero scrollbar hiding or scroll-fighting
+        stickyWrapper.classList.remove("is-fixed-pin");
 
         // Visible letter count with smooth easeInOutCubic over ~4.8s
         var typingNorm = clamp01(typingElapsedMs / TYPING_DURATION_MS);
