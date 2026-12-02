@@ -113,11 +113,11 @@ export default function IntegrationHub({ className = "" }) {
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
         <div className="ihub-center-sheen" aria-hidden="true" />
-        <svg className="ihub-center-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="14" y="16" width="36" height="11" rx="5.5" transform="skewX(-14)" fill="rgba(255,255,255,0.95)" />
-          <rect x="18" y="36" width="36" height="11" rx="5.5" transform="skewX(-14)" fill="rgba(255,255,255,0.72)" />
-        </svg>
-        <span className="ihub-center-label">THE RAISE LABS</span>
+        <img
+          src="/assets/logo-centered-white.png"
+          alt="The Raise Labs"
+          className="ihub-center-logo"
+        />
       </motion.div>
 
       {/* Floating circular integration nodes */}

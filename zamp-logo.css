@@ -6,11 +6,11 @@
   position: relative;
   display: block;
   width: 100%;
-  max-width: 1020px;
+  max-width: 780px;
   margin: 0 auto;
   background-color: #ffffff;
-  /* Matches the dotted wordmark matrix plus generous vertical room for shatter scatter */
-  aspect-ratio: 165 / 28;
+  /* Matches the unified dotted symbol + THE RAISE LABS wordmark + vertical shatter room */
+  aspect-ratio: 215 / 26;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;

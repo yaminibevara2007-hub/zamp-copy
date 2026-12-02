@@ -12,26 +12,12 @@
 })(typeof window !== "undefined" ? window : this, function () {
   "use strict";
 
-  var PALETTE = ["#d9d9d9", "#838383", "#6eaafe", "#cedca1", "#672b4b", "#3b663a", "#c4c4b4", "#000000"];
-  var COLOR_WEIGHTS = [0, 0, 0, 0, 1, 2, 3, 4, 4, 5, 6, 7];
+  var PALETTE = ["#d9d9d9", "#838383", "#6eaafe", "#93c5fd", "#7c3aed", "#53233f", "#672b4b", "#3b663a", "#a7b89c", "#111111"];
+  var COLOR_WEIGHTS = [0, 0, 0, 1, 2, 3, 4, 4, 5, 5, 6, 7, 8, 9];
 
-  function generateWordmarkDots(text) {
-    if (typeof document === "undefined") {
-      return { cols: 1, rows: 1, dots: [[0, 0, 7]] };
-    }
-    var off = document.createElement("canvas");
-    off.width = 320;
-    off.height = 36;
+  function sampleCanvasToDots(off, alphaThreshold) {
     var octx = off.getContext("2d");
-    if (!octx) {
-      return { cols: 1, rows: 1, dots: [[0, 0, 7]] };
-    }
-    octx.clearRect(0, 0, off.width, off.height);
-    octx.fillStyle = "#000000";
-    octx.font = 'italic 700 18px "Lora", Georgia, "Times New Roman", serif';
-    octx.textBaseline = "middle";
-    octx.fillText(text, 8, Math.floor(off.height / 2));
-
+    if (!octx) return null;
     var img = octx.getImageData(0, 0, off.width, off.height).data;
     var minX = off.width;
     var maxX = -1;
@@ -41,7 +27,7 @@
     for (var y = 0; y < off.height; y++) {
       for (var x = 0; x < off.width; x++) {
         var alpha = img[(y * off.width + x) * 4 + 3];
-        if (alpha >= 95) {
+        if (alpha >= alphaThreshold) {
           if (x < minX) minX = x;
           if (x > maxX) maxX = x;
           if (y < minY) minY = y;
@@ -50,16 +36,14 @@
       }
     }
 
-    if (maxX < minX || maxY < minY) {
-      return { cols: 1, rows: 1, dots: [[0, 0, 7]] };
-    }
+    if (maxX < minX || maxY < minY) return null;
 
     var dotRng = mulberry32(20261201);
     var dots = [];
     for (var py = minY; py <= maxY; py++) {
       for (var px = minX; px <= maxX; px++) {
         var a = img[(py * off.width + px) * 4 + 3];
-        if (a >= 95) {
+        if (a >= alphaThreshold) {
           var colorIdx = COLOR_WEIGHTS[Math.floor(dotRng() * COLOR_WEIGHTS.length)];
           dots.push([px - minX, py - minY, colorIdx]);
         }
@@ -73,7 +57,41 @@
     };
   }
 
-  var WORDMARK = generateWordmarkDots("The Raise Labs");
+  function generateLockupDots(text, symbolImg) {
+    if (typeof document === "undefined") {
+      return { cols: 1, rows: 1, dots: [[0, 0, 7]] };
+    }
+    var off = document.createElement("canvas");
+    off.width = 360;
+    off.height = 40;
+    var octx = off.getContext("2d");
+    if (!octx) {
+      return { cols: 1, rows: 1, dots: [[0, 0, 7]] };
+    }
+    octx.clearRect(0, 0, off.width, off.height);
+    octx.fillStyle = "#000000";
+    octx.font = '700 22px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    octx.textBaseline = "middle";
+
+    var centerY = Math.floor(off.height / 2);
+    var symHeight = 18;
+    var symWidth = 0;
+    var gap = 9;
+    var startX = 6;
+
+    if (symbolImg && symbolImg.naturalWidth && symbolImg.naturalHeight) {
+      symWidth = Math.round(symHeight * (symbolImg.naturalWidth / symbolImg.naturalHeight));
+      octx.drawImage(symbolImg, startX, Math.round(centerY - symHeight / 2), symWidth, symHeight);
+    }
+
+    var textX = symWidth > 0 ? startX + symWidth + gap : startX;
+    // Draw text with natural, tight letter spacing
+    octx.fillText(text, textX, centerY);
+
+    return sampleCanvasToDots(off, 92) || { cols: 1, rows: 1, dots: [[0, 0, 7]] };
+  }
+
+  var WORDMARK = generateLockupDots("THE RAISE LABS", null);
   var GRID_COLS = WORDMARK.cols;
   var GRID_ROWS = WORDMARK.rows;
   var LOGO_DOTS = WORDMARK.dots;
@@ -179,18 +197,15 @@
     }
     var particles = buildParticles();
 
-    if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        if (hasEntered) return;
-        var refreshed = generateWordmarkDots("The Raise Labs");
-        if (refreshed.dots.length > 1) {
-          GRID_COLS = refreshed.cols;
-          GRID_ROWS = refreshed.rows;
-          LOGO_DOTS = refreshed.dots;
-          particles = buildParticles();
-          computeLayout();
-        }
-      });
+    var wordmarkAttr = container.getAttribute("data-wordmark") || "THE RAISE LABS";
+    var symbolSrc = container.getAttribute("data-symbol-src");
+
+    var initialLockup = generateLockupDots(wordmarkAttr, null);
+    if (initialLockup && initialLockup.dots.length > 10) {
+      GRID_COLS = initialLockup.cols;
+      GRID_ROWS = initialLockup.rows;
+      LOGO_DOTS = initialLockup.dots;
+      particles = buildParticles();
     }
 
     var pointer = { active: false, x: -9999, y: -9999, prevX: -9999, prevY: -9999 };
@@ -199,6 +214,28 @@
     var animElapsed = 0;
     var rafId = null;
     var lastTime = 0;
+
+    if (symbolSrc && typeof Image !== "undefined") {
+      var symImg = new Image();
+      symImg.onload = function () {
+        var combined = generateLockupDots(wordmarkAttr, symImg);
+        if (combined && combined.dots.length > 10) {
+          GRID_COLS = combined.cols;
+          GRID_ROWS = combined.rows;
+          LOGO_DOTS = combined.dots;
+          particles = buildParticles();
+          computeLayout();
+          if (hasEntered) {
+            for (var k = 0; k < particles.length; k++) {
+              particles[k].x = particles[k].homeX;
+              particles[k].y = particles[k].homeY;
+              particles[k].settledFactor = 1;
+            }
+          }
+        }
+      };
+      symImg.src = symbolSrc;
+    }
 
     function computeLayout() {
       var prevWidth = width;
@@ -211,9 +248,9 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Fit 78x17 grid inside container with generous vertical room for shatter scatter
-      var padX = width * 0.04;
-      var padY = height * 0.18;
+      // Fit wordmark grid cleanly with balanced breathing room for shatter scatter
+      var padX = width * 0.015;
+      var padY = height * 0.15;
       var availW = Math.max(10, width - padX * 2);
       var availH = Math.max(10, height - padY * 2);
 

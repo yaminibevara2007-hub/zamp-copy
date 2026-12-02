@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Raise Labs — AI Employees for Finance</title>
+  <link rel="icon" type="image/png" href="assets/logo-centered-plum.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
@@ -54,13 +55,19 @@
       font-style: italic;
     }
 
-    /* ─── NAV ─── */
-    nav.top-nav {
+    /* ─── NAV & MEGA MENU ─── */
+    .site-nav-wrap {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      z-index: 120;
+    }
+
+    nav.top-nav {
+      position: relative;
+      z-index: 125;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 0 var(--pad);
       height: 56px;
@@ -70,27 +77,53 @@
     }
 
     .nav-logo {
-      font-weight: 700;
-      font-style: italic;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-img {
+      height: 32px;
+      width: auto;
+      display: block;
+      object-fit: contain;
     }
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 0.35rem;
       list-style: none;
+      align-items: center;
     }
 
-    .nav-links a {
-      text-decoration: none;
+    .nav-trigger {
+      appearance: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
       color: var(--gray);
       font-size: 0.875rem;
-      transition: color 0.15s;
+      font-weight: 500;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: #111;
+    .nav-trigger:hover,
+    .nav-trigger:focus-visible,
+    .nav-trigger.is-active {
+      background: #f5eaf0;
+      color: #53233f;
+      outline: none;
+    }
+
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
     }
 
     .nav-cta {
@@ -102,192 +135,445 @@
       border-radius: 6px;
       font-size: 0.875rem;
       font-weight: 500;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: #53233f;
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+      appearance: none;
+      background: #f5eaf0;
+      color: #53233f;
+      border: 1px solid #eadce4;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Backdrop blur behind mega menu */
+    .mega-backdrop {
+      position: fixed;
+      inset: 56px 0 0 0;
+      background: rgba(25, 12, 20, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      z-index: 110;
+    }
+
+    .mega-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Mega menu dropdown panel */
+    .mega-panel {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      width: min(940px, calc(100vw - 2rem));
+      background: #ffffff;
+      border: 1px solid #eadce4;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(83, 35, 63, 0.14), 0 4px 16px rgba(17, 17, 17, 0.05);
+      padding: 1.65rem 2rem;
+      z-index: 118;
+      opacity: 0;
+      transform: translate(-50%, -10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Invisible bridge so moving cursor from navbar to panel never closes menu */
+    .mega-panel::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -16px;
+      height: 16px;
+    }
+
+    .mega-panel.is-open {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    .mega-pane {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .mega-pane.is-active {
+      display: grid;
+    }
+
+    .mega-col-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #53233f;
+      margin-bottom: 0.75rem;
+      padding-left: 0.55rem;
+    }
+
+    .mega-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mega-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.55rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .mega-link:hover,
+    .mega-link:focus-visible {
+      background: #faf3f7;
+      outline: none;
+    }
+
+    .mega-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #f5eaf0;
+      color: #53233f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mega-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mega-link-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-style: italic;
+      color: #111111;
+      line-height: 1.25;
+      margin-bottom: 0.15rem;
+    }
+
+    .mega-link-desc {
+      font-size: 0.78rem;
+      color: var(--gray);
+      line-height: 1.4;
+    }
+
+    /* Mobile drawer */
+    .mobile-menu-drawer {
+      display: none;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      max-height: calc(100vh - 56px);
+      overflow-y: auto;
+      background: #ffffff;
+      border-bottom: 1px solid #eadce4;
+      box-shadow: 0 20px 44px rgba(83, 35, 63, 0.14);
+      padding: 1rem var(--pad) 1.5rem;
+      z-index: 118;
+    }
+
+    .mobile-menu-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-acc-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-acc-btn {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0.85rem 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+      font-weight: 700;
+      font-style: italic;
+      color: #111111;
+      cursor: pointer;
+    }
+
+    .mobile-acc-btn.is-open {
+      color: #53233f;
+    }
+
+    .mobile-acc-panel {
+      display: none;
+      padding: 0 0 0.85rem;
+    }
+
+    .mobile-acc-panel.is-open {
+      display: block;
     }
 
     /* ─── HERO SCROLL WRAPPER ─── */
     .hero-scroll-track {
-      height: 240vh;
+      height: 340vh;
       position: relative;
+      width: 100%;
     }
 
     .hero-sticky-wrapper {
       position: sticky;
       top: 56px;
+      width: 100%;
       height: calc(100vh - 56px);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #ffffff;
     }
 
-    /* ─── HERO ─── */
-    .hero {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 2rem var(--pad);
+    .hero-sticky-wrapper.is-fixed-pin {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      height: calc(100vh - 56px);
+      z-index: 40;
+    }
+
+    /* ─── STAGE 1: INTRO PANEL & SIDE LABELS ─── */
+    .hero-intro-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .hero-intro-cluster {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      position: relative;
     }
 
-    .hero-one-line {
-      font-size: clamp(1.4rem, 2.4vw, 2.2rem);
-      font-weight: 700;
-      font-style: italic;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      white-space: nowrap;
-      margin: 0;
-    }
-
-    .hero-one-line em {
-      font-style: italic;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .hero-left {
-      text-align: right;
-      will-change: opacity, transform;
-    }
-
-    .hero-right-text {
-      text-align: left;
-      will-change: opacity, transform;
-    }
-
-    .hero-typed-wrap {
+    .hero-intro-label {
       position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 var(--pad);
-      pointer-events: none;
-      opacity: 0;
-      will-change: opacity, transform;
-    }
-
-    .hero-typed-line {
-      font-size: clamp(1.75rem, 3.8vw, 3rem);
-      font-weight: 700;
-      font-style: italic;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      color: #111;
-      max-width: 780px;
-    }
-
-    .hero-typed-cursor {
-      display: inline-block;
-      width: 3px;
-      height: 0.95em;
-      background: var(--accent);
-      margin-left: 4px;
-      vertical-align: -0.08em;
-      animation: heroCursorBlink 0.75s steps(1) infinite;
-    }
-
-    @keyframes heroCursorBlink {
-
-      0%,
-      50% {
-        opacity: 1;
-      }
-
-      51%,
-      100% {
-        opacity: 0;
-      }
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: #f3f4f6;
+      top: 50%;
+      font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
       color: var(--gray);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
-      border-radius: 100px;
-      margin-bottom: 1.4rem;
+      white-space: nowrap;
+      will-change: transform, opacity;
     }
 
-    .hero h1,
-    .hero-side-title {
-      font-size: clamp(1.65rem, 3.1vw, 2.5rem);
-      font-weight: 700;
-      font-style: italic;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
+    .hero-intro-label--left {
+      right: calc(50% + var(--hero-panel-half-w, 250px) + clamp(1rem, 2.5vw, 2.25rem));
+      transform: translateY(-50%);
+      text-align: right;
     }
 
-    .hero h1 em,
-    .hero-side-title em {
-      font-style: italic;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .hero p {
-      color: var(--gray);
-      font-size: 0.98rem;
-      max-width: 320px;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-left p {
-      margin-left: auto;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 0.9rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: #111;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      padding: 0.7rem 1.5rem;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .btn-secondary {
-      color: #111;
-      font-size: 0.95rem;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .hero-intro-label--right {
+      left: calc(50% + var(--hero-panel-half-w, 250px) + clamp(1rem, 2.5vw, 2.25rem));
+      transform: translateY(-50%);
+      text-align: left;
     }
 
     .hero-right {
       background: linear-gradient(135deg, #0b0718 0%, #1a1038 100%);
       border: 1px solid rgba(124, 58, 237, 0.28);
-      box-shadow: 0 24px 60px rgba(11, 7, 24, 0.28);
-      border-radius: 22px;
-      aspect-ratio: 5/4;
-      width: 100%;
-      max-width: 680px;
+      box-shadow: 0 24px 60px rgba(11, 7, 24, 0.24);
+      border-radius: 20px;
+      width: 500px;
+      height: 310px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      transform-origin: center center;
-      will-change: transform, opacity, clip-path;
+      will-change: width, height, border-radius, opacity;
+      transform: translateZ(0);
+    }
+
+    .hero-panel-solid {
+      position: absolute;
+      inset: 0;
+      background: #111111;
+      opacity: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ─── STAGE 2: HEADLINE RAIL & CARET ─── */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero-headline-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hero-headline-h1 {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      font-size: clamp(64px, 10.5vw, 210px);
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.035em;
+      line-height: 0.9;
+      color: #111111;
+      margin: 0;
+    }
+
+    .hero-headline-visual {
+      position: relative;
+      width: 100%;
+      height: 1em;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-text-rail {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translate3d(50vw, -50%, 0);
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .hero-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .hero-char {
+      display: inline-block;
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .hero-space-char {
+      display: inline-block;
+      width: 0.26em;
+      opacity: 0;
+    }
+
+    .hero-caret {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 0.9em;
+      background: #111111;
+      border-radius: 1.5px;
+      opacity: 0;
+      transform: translate3d(50vw, -50%, 0);
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .hero-caret.is-blinking {
+      animation: heroCaretBlink 1.05s steps(1, end) infinite;
+    }
+
+    @keyframes heroCaretBlink {
+      0%,
+      49% {
+        opacity: 1;
+      }
+
+      50%,
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll-track {
+        height: auto;
+        padding: clamp(3rem, 8vw, 6rem) var(--pad);
+      }
+
+      .hero-sticky-wrapper {
+        position: static;
+        height: auto;
+        overflow: visible;
+      }
+
+      .hero-intro-layer,
+      .hero-caret {
+        display: none !important;
+      }
+
+      .hero-headline-wrap,
+      .hero-headline-h1,
+      .hero-headline-visual,
+      .hero-text-rail {
+        position: static;
+        transform: none !important;
+        height: auto;
+        white-space: normal;
+      }
+
+      .hero-headline-h1 {
+        font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+        line-height: 1.05;
+      }
+
+      .hero-char,
+      .hero-space-char {
+        opacity: 1 !important;
+      }
     }
 
     .hero-slide {
@@ -962,16 +1248,28 @@
       width: 36%;
       aspect-ratio: 1;
       border-radius: 26px;
-      background: linear-gradient(135deg, #5424B8 0%, #873CF5 52%, #211638 100%);
+      background: linear-gradient(145deg, #53233f 0%, #6d2952 52%, #3a152b 100%);
       border: 1px solid rgba(255, 255, 255, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      padding: 1rem;
       z-index: 2;
       overflow: hidden;
       animation: hubBreathe 4s ease-in-out infinite;
+    }
+
+    .hub-center-logo {
+      width: 72%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+      border: none;
+      box-shadow: none;
+      background: transparent;
     }
 
     @keyframes hubBreathe {
@@ -979,18 +1277,18 @@
       0%,
       100% {
         box-shadow:
-          0 20px 44px rgba(84, 36, 184, 0.26),
-          0 0 0 0 rgba(135, 60, 245, 0.16),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          inset 0 -12px 24px rgba(33, 22, 56, 0.65);
+          0 20px 44px rgba(83, 35, 63, 0.28),
+          0 0 0 0 rgba(219, 112, 165, 0.18),
+          inset 0 1px 1px rgba(255, 255, 255, 0.28),
+          inset 0 -12px 24px rgba(34, 11, 24, 0.65);
       }
 
       50% {
         box-shadow:
-          0 24px 56px rgba(135, 60, 245, 0.38),
-          0 0 28px 4px rgba(135, 60, 245, 0.24),
-          inset 0 1px 2px rgba(255, 255, 255, 0.45),
-          inset 0 -12px 24px rgba(33, 22, 56, 0.65);
+          0 24px 56px rgba(109, 41, 82, 0.38),
+          0 0 28px 4px rgba(219, 112, 165, 0.24),
+          inset 0 1px 2px rgba(255, 255, 255, 0.38),
+          inset 0 -12px 24px rgba(34, 11, 24, 0.65);
       }
     }
 
@@ -1029,19 +1327,38 @@
       align-items: center;
       justify-content: center;
       z-index: 3;
-      cursor: default;
+      cursor: pointer;
+      padding: 0.42rem;
       transform: translate(-50%, -50%);
       animation: hubNodeFloat 3.4s ease-in-out infinite;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, filter 0.22s ease;
     }
 
-    .hub-node:hover {
+    .hub-node:hover,
+    .hub-node:focus-visible {
       animation-play-state: paused;
       transform: translate(-50%, -50%) scale(1.1);
-      box-shadow: 0 12px 28px rgba(84, 36, 184, 0.2);
-      border-color: #c4b5fd;
-      filter: brightness(1.04);
-      z-index: 4;
+      box-shadow: 0 14px 32px rgba(83, 35, 63, 0.2);
+      border-color: #7c3aed;
+      filter: brightness(1.03);
+      outline: none;
+      z-index: 5;
+    }
+
+    .hub-brand-svg {
+      width: 100%;
+      height: auto;
+      max-height: 30px;
+      display: block;
+    }
+
+    .hub-line-base {
+      transition: stroke 0.22s ease, stroke-width 0.22s ease;
+    }
+
+    .hub-line-base.is-highlighted {
+      stroke: #7c3aed;
+      stroke-width: 0.9;
     }
 
     @keyframes hubNodeFloat {
@@ -1238,7 +1555,7 @@
       font-size: 0.85rem;
     }
 
-    /* Animated Raise Labs logo */
+    /* Compact horizontal Raise Labs dotted footer lockup */
     .footer-logo-area {
       display: flex;
       justify-content: center;
@@ -1260,32 +1577,26 @@
     /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
       .hero-scroll-track {
-        height: 210vh;
+        height: 340vh;
       }
 
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
+      .hero-intro-label {
+        font-size: 0.78rem;
+      }
+
+      .hero-intro-label--left {
+        right: auto;
+        left: 50%;
+        top: calc(50% - var(--hero-panel-half-h, 95px) - 1.5rem);
+        transform: translate(-50%, -50%);
         text-align: center;
-        padding: 1rem var(--pad);
       }
 
-      .hero-left,
-      .hero-right-text {
+      .hero-intro-label--right {
+        left: 50%;
+        top: calc(50% + var(--hero-panel-half-h, 95px) + 1.5rem);
+        transform: translate(-50%, -50%);
         text-align: center;
-      }
-
-      .hero-one-line {
-        font-size: clamp(1.35rem, 6vw, 1.85rem);
-      }
-
-      .hero-right {
-        max-width: 340px;
-        margin: 0 auto;
-      }
-
-      .hero-typed-line {
-        font-size: clamp(1.4rem, 6.2vw, 2rem);
       }
 
       .proof-scroll-track {
@@ -1408,16 +1719,13 @@
       }
 
       .integrations-visual {
-        max-width: 310px;
-      }
-
-      .hub-desktop-only {
-        display: none;
+        max-width: 320px;
       }
 
       .hub-node {
-        width: 54px;
-        height: 54px;
+        width: 48px;
+        height: 48px;
+        padding: 0.32rem;
       }
 
       .hub-center-label {
@@ -1427,43 +1735,390 @@
       .nav-links {
         display: none;
       }
+
+      .nav-mobile-toggle {
+        display: inline-flex;
+      }
+
+      .nav-logo-img {
+        height: 26px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ═══ NAVBAR ═══ -->
-  <nav class="top-nav">
-    <div class="nav-logo">The Raise Labs</div>
-    <ul class="nav-links">
-      <li><a href="#">Product</a></li>
-      <li><a href="#">Customers</a></li>
-      <li><a href="#">Pricing</a></li>
-      <li><a href="#">Blog</a></li>
-    </ul>
-    <button class="nav-cta">Book Demo →</button>
-  </nav>
+  <!-- ═══ NAVBAR + MEGA MENU ═══ -->
+  <header class="site-nav-wrap" id="siteNavWrap">
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#" class="nav-logo" aria-label="The Raise Labs">
+        <img src="assets/logo-horizontal-plum.png" alt="The Raise Labs" class="nav-logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li>
+          <button type="button" class="nav-trigger" data-menu="product" aria-expanded="false" aria-controls="megaPanel">
+            Product
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-trigger" data-menu="customers" aria-expanded="false" aria-controls="megaPanel">
+            Customers
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-trigger" data-menu="pricing" aria-expanded="false" aria-controls="megaPanel">
+            Pricing
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-trigger" data-menu="blog" aria-expanded="false" aria-controls="megaPanel">
+            Blog
+          </button>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-expanded="false" aria-controls="mobileMenuDrawer">Menu</button>
+        <a href="#siteFooter" class="nav-cta" style="text-decoration:none;">Book Demo →</a>
+      </div>
+    </nav>
 
-  <!-- ═══ HERO (centered dark image card + auto typing reveal on scroll) ═══ -->
+    <div class="mega-backdrop" id="megaBackdrop" aria-hidden="true"></div>
+
+    <div class="mega-panel" id="megaPanel" role="region" aria-label="Navigation menu">
+      <!-- Product -->
+      <div class="mega-pane" data-pane="product">
+        <div>
+          <div class="mega-col-title">Core Capabilities</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#featuresScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5h5v5h-5z"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Understand</div>
+                  <div class="mega-link-desc">Captures tacit organizational knowledge into a unified knowledge graph.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#featuresScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10l-3-3m3 3l-3 3M20 17H10l3-3m-3 3l3 3"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Re-design</div>
+                  <div class="mega-link-desc">Restructures workflows for maximum automation, not patched steps.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#featuresScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Execute</div>
+                  <div class="mega-link-desc">Digital employees complete workflows end-to-end across systems.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#featuresScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Govern</div>
+                  <div class="mega-link-desc">Built-in spending policies, multi-currency checks, and audit trails.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="mega-col-title">How We Work</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="0">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+                <div>
+                  <div class="mega-link-title">01 · Investigate</div>
+                  <div class="mega-link-desc">Discovery baseline and evidence log.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="1">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span>
+                <div>
+                  <div class="mega-link-title">02 · Prioritize</div>
+                  <div class="mega-link-desc">Prioritized research-to-action roadmap.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="2">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 7l-2 10"/></svg></span>
+                <div>
+                  <div class="mega-link-title">03 · Implement</div>
+                  <div class="mega-link-desc">Change log and engineering-ready specifications.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="3">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 15v-4M12 15V7M17 15v-6"/></svg></span>
+                <div>
+                  <div class="mega-link-title">04 · Evaluate &amp; Adapt</div>
+                  <div class="mega-link-desc">Progress review and next research questions.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="mega-col-title">Integrations</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#integrationsSection" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Enterprise System Hub</div>
+                  <div class="mega-link-desc">Works across browser, desktop, API, and SFTP with zero eng lift.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#siteFooter" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Velocity Is Survival</div>
+                  <div class="mega-link-desc">Hand the rest to an AI employee that runs it end-to-end.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Customers -->
+      <div class="mega-pane" data-pane="customers">
+        <div>
+          <div class="mega-col-title">Finance &amp; Operations</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#proofScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3-5 3V4z"/></svg></span>
+                <div>
+                  <div class="mega-link-title">AMGEN</div>
+                  <div class="mega-link-desc">Automated AP invoice processing cutting turnaround time 60%.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#proofScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16V6h12v10H3zM15 9h4l2 3v4h-6V9z"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Uber Freight</div>
+                  <div class="mega-link-desc">Carrier audit time reduced from 1 day to 1 hour at 30% lower cost.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#proofScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7zM9 7a3 3 0 0 1 6 0"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Instacart</div>
+                  <div class="mega-link-desc">AP approval times cut from 2 weeks to 2 days, 80% automated.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="mega-col-title">Enterprise &amp; Fintech</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#proofScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Block</div>
+                  <div class="mega-link-desc">Eliminated 75% of human touchpoints in accounting close process.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#proofScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Wio</div>
+                  <div class="mega-link-desc">Filed card chargebacks in under 10 minutes with zero missed deadlines.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#proofScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Global Top 3 &amp; 5 Pharma</div>
+                  <div class="mega-link-desc">HTA reviews in 2 weeks &amp; launch validation across 50+ affiliates.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="mega-pane" data-pane="pricing">
+        <div>
+          <div class="mega-col-title">Engagement Model</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="0">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Discovery Baseline</div>
+                  <div class="mega-link-desc">Map your ideal customer profile, public sources, and workflows.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="1">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-8"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Research-to-Action Roadmap</div>
+                  <div class="mega-link-desc">Prioritize technical gaps and highest-impact automation targets.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#integrationsSection" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Custom AI Employees</div>
+                  <div class="mega-link-desc">Deployed across SAP, Oracle, ServiceNow, Salesforce &amp; internal tools.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="mega-col-title">Get Started</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#siteFooter" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Book a Demo</div>
+                  <div class="mega-link-desc">Walk through live end-to-end finance workflows with our team.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#featuresScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Enterprise Governance</div>
+                  <div class="mega-link-desc">Verified approvals, spending policies, and full auditability.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Blog -->
+      <div class="mega-pane" data-pane="blog">
+        <div>
+          <div class="mega-col-title">Resources &amp; Perspectives</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#proofScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 9h6M9 13h6"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Case Studies</div>
+                  <div class="mega-link-desc">How Amgen, Uber Freight, Instacart, Block, and Wio scale with AI.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#siteFooter" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-8 4 5 4-6"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Manifesto</div>
+                  <div class="mega-link-desc">Why velocity is survival for modern enterprise finance teams.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#featuresScrollTrack" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Security &amp; Compliance</div>
+                  <div class="mega-link-desc">Auditability, policy enforcement, and real-time verification.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="mega-col-title">Company &amp; Channels</div>
+          <ul class="mega-list">
+            <li>
+              <a href="#siteFooter" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M4 19c0-3 2.5-5 5-5s5 2 5 5M17 11v6M14 14h6"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Investors &amp; Careers</div>
+                  <div class="mega-link-desc">Meet the people and partners behind The Raise Labs.</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#siteFooter" class="mega-link">
+                <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <div>
+                  <div class="mega-link-title">Find Us</div>
+                  <div class="mega-link-desc">Follow us on LinkedIn, Twitter, YouTube, and Spotify.</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile tap-to-open drawer -->
+    <div class="mobile-menu-drawer" id="mobileMenuDrawer" aria-label="Mobile navigation"></div>
+  </header>
+
+  <!-- ═══ HERO (scroll-triggered squeeze + time-based typing rail) ═══ -->
   <div class="hero-scroll-track" id="heroScrollTrack">
-    <div class="hero-sticky-wrapper">
-      <section class="hero">
-        <div class="hero-right" id="heroRight">
-          <img class="hero-photo is-visible" src="assets/hero-city.jpg" alt="London financial district street scene" />
-          <img class="hero-photo" src="assets/hero-chart.jpg" alt="Growth chart and financial analytics" />
-          <img class="hero-photo" src="assets/hero-team.jpg" alt="Modern glass office team meeting" />
-          <video class="hero-video" muted playsinline preload="auto">
-            <source src="assets/hero-video-2.mp4" type="video/mp4" />
-          </video>
-        </div>
-
-        <div class="hero-typed-wrap" id="heroTypedWrap" aria-hidden="true">
-          <div class="hero-typed-line">
-            <span id="heroTypedText"></span><span class="hero-typed-cursor"></span>
+    <div class="hero-sticky-wrapper" id="heroStickyWrapper">
+      <div class="hero-intro-layer" id="heroIntroLayer" aria-hidden="true">
+        <div class="hero-intro-cluster">
+          <span class="hero-intro-label hero-intro-label--left" id="heroLabelLeft">Your business</span>
+          <div class="hero-right" id="heroRight">
+            <img class="hero-photo is-visible" src="assets/hero-city.jpg" alt="London financial district street scene" />
+            <img class="hero-photo" src="assets/hero-chart.jpg" alt="Growth chart and financial analytics" />
+            <img class="hero-photo" src="assets/hero-team.jpg" alt="Modern glass office team meeting" />
+            <video class="hero-video" muted playsinline preload="auto">
+              <source src="assets/hero-video-2.mp4" type="video/mp4" />
+            </video>
+            <div class="hero-panel-solid" id="heroPanelSolid"></div>
           </div>
+          <span class="hero-intro-label hero-intro-label--right" id="heroLabelRight">your next move</span>
         </div>
-      </section>
+      </div>
+
+      <div class="hero-headline-wrap">
+        <h1 class="hero-headline-h1" id="heroHeadlineH1">
+          <span class="sr-only">Are you waiting for AI to improve your business?</span>
+          <span class="hero-headline-visual" aria-hidden="true">
+            <span class="hero-text-rail" id="heroTextRail"></span>
+            <span class="hero-caret" id="heroCaret"></span>
+          </span>
+        </h1>
+      </div>
     </div>
   </div>
 
@@ -1658,7 +2313,7 @@
   </section>
 
   <!-- ═══ INTEGRATIONS ═══ -->
-  <section class="integrations-section">
+  <section class="integrations-section" id="integrationsSection">
     <div class="integrations-visual" aria-label="The Raise Labs enterprise integrations hub">
       <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -1668,42 +2323,42 @@
             <stop offset="100%" stop-color="#5424B8" stop-opacity="0" />
           </linearGradient>
         </defs>
-        <g>
+        <g data-hub-line="0">
           <path d="M 50 10 Q 50 27 50 50" class="hub-line-base" />
           <path d="M 50 10 Q 50 27 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
             style="animation-delay:0s" />
         </g>
-        <g>
+        <g data-hub-line="1">
           <path d="M 16 20 Q 34 33 50 50" class="hub-line-base" />
           <path d="M 16 20 Q 34 33 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
             style="animation-delay:0.4s" />
         </g>
-        <g>
+        <g data-hub-line="2">
           <path d="M 84 20 Q 66 33 50 50" class="hub-line-base" />
           <path d="M 84 20 Q 66 33 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
             style="animation-delay:0.8s" />
         </g>
-        <g class="hub-desktop-only">
+        <g data-hub-line="3">
           <path d="M 10 52 Q 30 50 50 50" class="hub-line-base" />
           <path d="M 10 52 Q 30 50 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
             style="animation-delay:1.2s" />
         </g>
-        <g class="hub-desktop-only">
+        <g data-hub-line="4">
           <path d="M 90 52 Q 70 50 50 50" class="hub-line-base" />
           <path d="M 90 52 Q 70 50 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
             style="animation-delay:1.6s" />
         </g>
-        <g>
+        <g data-hub-line="5">
           <path d="M 17 82 Q 34 67 50 50" class="hub-line-base" />
           <path d="M 17 82 Q 34 67 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
             style="animation-delay:0.6s" />
         </g>
-        <g>
+        <g data-hub-line="6">
           <path d="M 50 90 Q 50 73 50 50" class="hub-line-base" />
           <path d="M 50 90 Q 50 73 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
             style="animation-delay:1s" />
         </g>
-        <g>
+        <g data-hub-line="7">
           <path d="M 83 82 Q 66 67 50 50" class="hub-line-base" />
           <path d="M 83 82 Q 66 67 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
             style="animation-delay:1.4s" />
@@ -1712,58 +2367,72 @@
 
       <div class="hub-center">
         <div class="hub-center-sheen" aria-hidden="true"></div>
-        <svg class="hub-center-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="14" y="16" width="36" height="11" rx="5.5" transform="skewX(-14)" fill="rgba(255,255,255,0.95)" />
-          <rect x="18" y="36" width="36" height="11" rx="5.5" transform="skewX(-14)" fill="rgba(255,255,255,0.72)" />
-        </svg>
-        <span class="hub-center-label">THE RAISE LABS</span>
+        <img src="assets/logo-centered-white.png" alt="The Raise Labs" class="hub-center-logo" />
       </div>
 
-      <div class="hub-node" style="left:50%; top:10%; animation-delay:0s">
-        <span class="hub-brand"><span class="hub-dot" style="background:#C74634"></span><span
-            class="hub-textlabel">ORACLE</span></span>
+      <!-- 0: Oracle -->
+      <div class="hub-node" data-hub-node="0" tabindex="0" role="img" aria-label="Oracle" style="left:50%; top:10%; animation-delay:0s">
+        <svg class="hub-brand-svg" viewBox="0 0 80 28" aria-hidden="true">
+          <rect x="16" y="3" width="48" height="14" rx="7" fill="none" stroke="#C74634" stroke-width="3.2" />
+          <text x="40" y="25.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" letter-spacing="0.8" fill="#C74634">ORACLE</text>
+        </svg>
       </div>
-      <div class="hub-node" style="left:16%; top:20%; animation-delay:0.4s">
-        <span class="hub-brand hub-brand--sap">
-          <svg viewBox="0 0 24 14" aria-hidden="true" class="hub-svg-icon">
-            <polygon points="0,0 24,0 18,14 0,14" fill="#008FD3" />
-          </svg>
-          <span>SAP</span>
-        </span>
+
+      <!-- 1: SAP -->
+      <div class="hub-node" data-hub-node="1" tabindex="0" role="img" aria-label="SAP" style="left:16%; top:20%; animation-delay:0.4s">
+        <svg class="hub-brand-svg" viewBox="0 0 64 32" aria-hidden="true">
+          <polygon points="4,4 60,4 46,28 4,28" fill="#008FD3" />
+          <text x="27" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="900" fill="#ffffff">SAP</text>
+        </svg>
       </div>
-      <div class="hub-node" style="left:84%; top:20%; animation-delay:0.8s">
-        <span class="hub-brand"><span class="hub-dot" style="background:#62D84E"></span><span
-            class="hub-textlabel">servicenow</span></span>
+
+      <!-- 2: ServiceNow -->
+      <div class="hub-node" data-hub-node="2" tabindex="0" role="img" aria-label="ServiceNow" style="left:84%; top:20%; animation-delay:0.8s">
+        <svg class="hub-brand-svg" viewBox="0 0 84 32" aria-hidden="true">
+          <circle cx="42" cy="11" r="7.5" fill="none" stroke="#032D42" stroke-width="3" />
+          <circle cx="42" cy="11" r="3.4" fill="#62D84E" />
+          <text x="42" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#032D42">servicenow</text>
+        </svg>
       </div>
-      <div class="hub-node hub-desktop-only" style="left:10%; top:52%; animation-delay:1.2s">
-        <span class="hub-brand">
-          <svg viewBox="0 0 24 14" aria-hidden="true" class="hub-svg-icon">
-            <path d="M3 11a9 9 0 0 1 18 0" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" />
-          </svg>
-          <span class="hub-sublabel" style="color:#005CB9">workday</span>
-        </span>
+
+      <!-- 3: Workday -->
+      <div class="hub-node" data-hub-node="3" tabindex="0" role="img" aria-label="Workday" style="left:10%; top:52%; animation-delay:1.2s">
+        <svg class="hub-brand-svg" viewBox="0 0 76 32" aria-hidden="true">
+          <path d="M22 14a16 12 0 0 1 32 0" fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" />
+          <text x="38" y="26.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#005CB9">workday</text>
+        </svg>
       </div>
-      <div class="hub-node hub-desktop-only" style="left:90%; top:52%; animation-delay:1.6s">
-        <span class="hub-brand"><span class="hub-dot" style="background:#1A4D80"></span><span
-            class="hub-textlabel">NetSuite</span></span>
+
+      <!-- 4: NetSuite -->
+      <div class="hub-node" data-hub-node="4" tabindex="0" role="img" aria-label="NetSuite" style="left:90%; top:52%; animation-delay:1.6s">
+        <svg class="hub-brand-svg" viewBox="0 0 78 32" aria-hidden="true">
+          <rect x="29" y="2" width="20" height="14" rx="2.5" fill="#1A4D80" />
+          <path d="M34 12V6l10 6V6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="39" y="27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#1A4D80">NetSuite</text>
+        </svg>
       </div>
-      <div class="hub-node" style="left:17%; top:82%; animation-delay:0.6s">
-        <span class="hub-brand">
-          <svg viewBox="0 0 28 20" aria-hidden="true" class="hub-svg-icon">
-            <path
-              d="M11.6 3.5a5.2 5.2 0 0 1 9.5 1.8A4.2 4.2 0 0 1 23.5 13a4.3 4.3 0 0 1-3.8 4.3H6.8A4.4 4.4 0 0 1 5.4 8.7 4.8 4.8 0 0 1 11.6 3.5Z"
-              fill="#00A1E0" />
-          </svg>
-          <span class="hub-sublabel">salesforce</span>
-        </span>
+
+      <!-- 5: Salesforce -->
+      <div class="hub-node" data-hub-node="5" tabindex="0" role="img" aria-label="Salesforce" style="left:17%; top:82%; animation-delay:0.6s">
+        <svg class="hub-brand-svg" viewBox="0 0 76 36" aria-hidden="true">
+          <path d="M30 8a6.8 6.8 0 0 1 12.4 2.2A5.4 5.4 0 0 1 46 20a5.6 5.6 0 0 1-5 5.4H24.5A5.6 5.6 0 0 1 22.8 14.4 6.2 6.2 0 0 1 30 8Z" fill="#00A1E0" />
+          <text x="35" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="5.6" font-weight="700" font-style="italic" fill="#ffffff">salesforce</text>
+        </svg>
       </div>
-      <div class="hub-node" style="left:50%; top:90%; animation-delay:1s">
-        <span class="hub-brand"><span class="hub-dot" style="background:#0072CE"></span><span
-            class="hub-textlabel">coupa</span></span>
+
+      <!-- 6: Coupa -->
+      <div class="hub-node" data-hub-node="6" tabindex="0" role="img" aria-label="Coupa" style="left:50%; top:90%; animation-delay:1s">
+        <svg class="hub-brand-svg" viewBox="0 0 72 30" aria-hidden="true">
+          <path d="M22 15a6 6 0 1 1 4.2-10.2" fill="none" stroke="#0072CE" stroke-width="3" stroke-linecap="round" />
+          <text x="44" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0072CE">coupa</text>
+        </svg>
       </div>
-      <div class="hub-node" style="left:83%; top:82%; animation-delay:1.4s">
-        <span class="hub-brand"><span class="hub-dot" style="background:#635BFF"></span><span
-            class="hub-textlabel">stripe</span></span>
+
+      <!-- 7: Stripe -->
+      <div class="hub-node" data-hub-node="7" tabindex="0" role="img" aria-label="Stripe" style="left:83%; top:82%; animation-delay:1.4s">
+        <svg class="hub-brand-svg" viewBox="0 0 72 28" aria-hidden="true">
+          <text x="36" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="900" letter-spacing="-0.6" fill="#635BFF">stripe</text>
+        </svg>
       </div>
     </div>
     <div class="integrations-content">
@@ -1778,7 +2447,7 @@
   </section>
 
   <!-- ═══ FOOTER ═══ -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="siteFooter">
     <div class="footer-inner">
 
       <!-- CTA above nav -->
@@ -1789,7 +2458,7 @@
         <a href="#" class="footer-cta-link">BOOK DEMO →</a>
       </div>
 
-      <!-- Nav columns matching reference video exactly -->
+      <!-- Nav columns -->
       <nav class="footer-nav" aria-label="Footer navigation">
         <div class="footer-col">
           <h3>Resources</h3>
@@ -1820,9 +2489,9 @@
         </div>
       </nav>
 
-      <!-- ★ Animated Raise Labs logo — dots fly in from outside when footer scrolls into view ★ -->
+      <!-- Unified dotted particle Raise Labs logo (symbol + readable wordmark) -->
       <div class="footer-logo-area">
-        <div class="zamp-logo-wrap" data-zamp-logo role="img" aria-label="The Raise Labs"></div>
+        <div class="zamp-logo-wrap" data-zamp-logo data-symbol-src="assets/logo-symbol-plum.png" data-wordmark="THE RAISE LABS" role="img" aria-label="The Raise Labs"></div>
       </div>
 
       <div class="footer-bottom">
@@ -1836,55 +2505,80 @@
   <script src="zamp-logo.js"></script>
   <script>
     (function () {
+      var HEADLINE_TEXT = "Are you waiting for AI to improve your business?";
+      var INTRO_END = 0.30;
+      var TYPING_DURATION_MS = 7000;
+      var LETTER_FADE_SEC = 0.5;
+      var SCROLL_LERP = 0.08;
+      var RAIL_LERP = 0.1;
+
       var track = document.getElementById("heroScrollTrack");
-      var heroLeft = document.getElementById("heroLeft");
+      var stickyWrapper = document.getElementById("heroStickyWrapper");
       var heroRight = document.getElementById("heroRight");
-      var heroRightText = document.getElementById("heroRightText");
-      var heroPill = document.getElementById("heroPill");
-      var heroTypedWrap = document.getElementById("heroTypedWrap");
-      var heroTypedText = document.getElementById("heroTypedText");
-      var typedPhrase = "The Raise Labs";
-      var typingTimer = null;
-      var hasTyped = false;
+      var heroPanelSolid = document.getElementById("heroPanelSolid");
+      var heroLabelLeft = document.getElementById("heroLabelLeft");
+      var heroLabelRight = document.getElementById("heroLabelRight");
+      var heroHeadlineH1 = document.getElementById("heroHeadlineH1");
+      var heroTextRail = document.getElementById("heroTextRail");
+      var heroCaret = document.getElementById("heroCaret");
       var proofTrack = document.getElementById("proofScrollTrack");
       var proofSection = document.getElementById("proofSection");
       var proofItems = document.querySelectorAll("#proofList li");
       var featuresTrack = document.getElementById("featuresScrollTrack");
       var featureCards = document.querySelectorAll("[data-feature-card]");
 
-      if (!track || !heroRight || !proofSection) return;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!track || !stickyWrapper || !heroRight || !heroHeadlineH1 || !heroTextRail || !heroCaret || !proofSection) return;
 
-      var ticking = false;
+      // Build word-wrapped spans with one span per character
+      var tokens = [];
+      var words = HEADLINE_TEXT.split(" ");
+      words.forEach(function (wordStr, wIdx) {
+        var wordEl = document.createElement("span");
+        wordEl.className = "hero-word";
+
+        for (var i = 0; i < wordStr.length; i++) {
+          var charEl = document.createElement("span");
+          charEl.className = "hero-char";
+          charEl.textContent = wordStr[i];
+          wordEl.appendChild(charEl);
+          tokens.push({ el: charEl, opacity: 0 });
+        }
+        heroTextRail.appendChild(wordEl);
+
+        if (wIdx < words.length - 1) {
+          var spaceEl = document.createElement("span");
+          spaceEl.className = "hero-space-char";
+          spaceEl.textContent = " ";
+          heroTextRail.appendChild(spaceEl);
+          tokens.push({ el: spaceEl, opacity: 0 });
+        }
+      });
+
+      var prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReducedMotion) {
+        tokens.forEach(function (t) {
+          t.el.style.opacity = "1";
+        });
+        return;
+      }
+
+      var scrollTicking = false;
 
       function clamp01(v) {
         return Math.max(0, Math.min(1, v));
       }
 
-      function startTypingOnce() {
-        if (hasTyped || !heroTypedText) return;
-        hasTyped = true;
-        if (typingTimer) clearInterval(typingTimer);
-        var idx = 0;
-        heroTypedText.textContent = "";
-        typingTimer = setInterval(function () {
-          idx += 1;
-          heroTypedText.textContent = typedPhrase.slice(0, idx);
-          if (idx >= typedPhrase.length) {
-            clearInterval(typingTimer);
-            typingTimer = null;
-          }
-        }, 36);
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
       }
 
-      function resetTyping() {
-        if (!hasTyped && !typingTimer) return;
-        hasTyped = false;
-        if (typingTimer) {
-          clearInterval(typingTimer);
-          typingTimer = null;
-        }
-        if (heroTypedText) heroTypedText.textContent = "";
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
       }
 
       function updateProofHighlight() {
@@ -1932,45 +2626,28 @@
         }
       }
 
+      // Hero animation state
+      var targetScrollP = 0;
+      var smoothedScrollP = 0;
+      var smoothedTextWidth = 0;
+      var typingElapsedMs = 0;
+      var typingStarted = false;
+      var typingFinished = false;
+      var lastFrameTime = performance.now();
+
       function updateScrollEffects() {
-        ticking = false;
+        scrollTicking = false;
         updateProofHighlight();
         updateFeaturesDeck();
 
         var rect = track.getBoundingClientRect();
         var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-        var p = clamp01(-rect.top / scrollable);
-
-        // Phase 1 (0 -> 0.52): Center image closes slowly
-        var closeP = clamp01(p / 0.52);
-        var insetV = closeP * 49;
-        var insetH = closeP * 14;
-        heroRight.style.clipPath = "inset(" + insetV.toFixed(2) + "% " + insetH.toFixed(2) + "% " + insetV.toFixed(2) + "% " + insetH.toFixed(2) + "% round 22px)";
-        heroRight.style.transform = "scale(" + (1 - closeP * 0.16).toFixed(3) + ")";
-        heroRight.style.opacity = (1 - closeP).toFixed(3);
-
-        // Phase 2 (0.48 -> 0.88): When center image disappears, trigger automatic typing at once
-        if (heroTypedWrap && heroTypedText) {
-          if (p >= 0.48) {
-            startTypingOnce();
-          } else if (p < 0.35) {
-            resetTyping();
-          }
-          var typeShowP = clamp01((p - 0.48) / 0.08);
-          var typeFadeOutP = clamp01((p - 0.88) / 0.12);
-          heroTypedWrap.style.opacity = (typeShowP * (1 - typeFadeOutP)).toFixed(3);
-          heroTypedWrap.style.transform = "translateY(" + (-typeFadeOutP * 20).toFixed(1) + "px)";
-        }
-
-        // Phase 3 (0.78 -> 1.0): Next section opens smoothly after typing finishes
-        var openP = clamp01((p - 0.78) / 0.22);
-        proofSection.style.opacity = openP.toFixed(3);
-        proofSection.style.transform = "translateY(" + ((1 - openP) * 40).toFixed(1) + "px)";
+        targetScrollP = clamp01(-rect.top / scrollable);
       }
 
       function onScroll() {
-        if (!ticking) {
-          ticking = true;
+        if (!scrollTicking) {
+          scrollTicking = true;
           requestAnimationFrame(updateScrollEffects);
         }
       }
@@ -1978,6 +2655,162 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
       updateScrollEffects();
+
+      function tickHero(now) {
+        var dtMs = Math.min(50, Math.max(0, now - lastFrameTime));
+        var dtSec = dtMs / 1000;
+        lastFrameTime = now;
+
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var isMobile = vw <= 768;
+
+        // Smooth scroll catch-up (lerp 0.08)
+        smoothedScrollP += (targetScrollP - smoothedScrollP) * SCROLL_LERP;
+        if (Math.abs(targetScrollP - smoothedScrollP) < 0.0002) {
+          smoothedScrollP = targetScrollP;
+        }
+
+        // Intro progress over first 30% of scroll track
+        var introRawP = clamp01(smoothedScrollP / INTRO_END);
+        var introEased = easeInOutCubic(introRawP);
+
+        var h1FontSize = parseFloat(window.getComputedStyle(heroHeadlineH1).fontSize) || 64;
+        var caretW = 3;
+        var caretH = h1FontSize * 0.9;
+
+        // Stage 2: time-based typing once intro finishes; reverse delete when scrolling back up
+        var inStage2 = smoothedScrollP >= INTRO_END - 0.002 && targetScrollP >= INTRO_END - 0.002;
+        if (inStage2) {
+          typingStarted = true;
+          if (typingElapsedMs < TYPING_DURATION_MS) {
+            typingElapsedMs = Math.min(TYPING_DURATION_MS, typingElapsedMs + dtMs);
+          }
+          typingFinished = typingElapsedMs >= TYPING_DURATION_MS;
+        } else {
+          typingFinished = false;
+          if (typingElapsedMs > 0) {
+            typingElapsedMs = Math.max(0, typingElapsedMs - dtMs * 1.35);
+          }
+          if (typingElapsedMs === 0) {
+            typingStarted = false;
+          }
+        }
+
+        // Keep stage pinned until typing finishes, even on fast scroll
+        var trackRect = track.getBoundingClientRect();
+        var shouldForcePin =
+          typingStarted &&
+          !typingFinished &&
+          trackRect.top <= 56 &&
+          trackRect.bottom <= vh;
+        stickyWrapper.classList.toggle("is-fixed-pin", shouldForcePin);
+
+        // Visible letter count with gentle sine ease over ~7s
+        var typingNorm = clamp01(typingElapsedMs / TYPING_DURATION_MS);
+        var easedTyping = easeInOutSine(typingNorm);
+        var targetCharCount = Math.round(easedTyping * tokens.length);
+
+        var fadeStep = dtSec / LETTER_FADE_SEC;
+        var anyLetterVisible = false;
+        var lastVisibleRight = 0;
+
+        for (var i = 0; i < tokens.length; i++) {
+          var tok = tokens[i];
+          if (i < targetCharCount) {
+            tok.opacity = Math.min(1, tok.opacity + fadeStep);
+          } else {
+            tok.opacity = Math.max(0, tok.opacity - fadeStep * 1.4);
+          }
+          tok.el.style.opacity = tok.opacity.toFixed(3);
+
+          if (tok.opacity > 0.005) {
+            anyLetterVisible = true;
+            lastVisibleRight = tok.el.offsetLeft + tok.el.offsetWidth;
+          }
+        }
+
+        // Smooth rail gliding (lerp 0.1)
+        smoothedTextWidth += (lastVisibleRight - smoothedTextWidth) * RAIL_LERP;
+        if (Math.abs(lastVisibleRight - smoothedTextWidth) < 0.1) {
+          smoothedTextWidth = lastVisibleRight;
+        }
+
+        var caretScreenX = Math.min(0.85 * vw, 0.5 * vw + smoothedTextWidth);
+        var railTranslateX = caretScreenX - smoothedTextWidth;
+        heroTextRail.style.transform = "translate3d(" + railTranslateX.toFixed(2) + "px, -50%, 0)";
+
+        var gapPx = anyLetterVisible ? h1FontSize * 0.05 : 0;
+        var realCaretX = anyLetterVisible
+          ? railTranslateX + lastVisibleRight + gapPx
+          : railTranslateX - caretW * 0.5;
+        heroCaret.style.transform = "translate3d(" + realCaretX.toFixed(2) + "px, -50%, 0)";
+
+        // Overlap & bar-vs-caret rules
+        var introComplete = introRawP >= 0.999;
+        var showCaret = (introComplete || anyLetterVisible) && (inStage2 || anyLetterVisible);
+
+        if (showCaret) {
+          heroRight.style.opacity = "0";
+          if (heroLabelLeft) heroLabelLeft.style.opacity = "0";
+          if (heroLabelRight) heroLabelRight.style.opacity = "0";
+          heroCaret.style.opacity = "1";
+        } else {
+          var startW = isMobile ? Math.min(300, vw * 0.72) : Math.min(500, vw * 0.52);
+          var startH = isMobile ? Math.min(190, vh * 0.28) : Math.min(310, vh * 0.42);
+          var curW = lerp(startW, caretW, introEased);
+          var curH = lerp(startH, caretH, introEased);
+          var curR = lerp(20, 1.5, introEased);
+
+          heroRight.style.width = curW.toFixed(2) + "px";
+          heroRight.style.height = curH.toFixed(2) + "px";
+          heroRight.style.borderRadius = curR.toFixed(2) + "px";
+          heroRight.style.opacity = "1";
+          if (heroPanelSolid) {
+            heroPanelSolid.style.opacity = Math.pow(introEased, 1.6).toFixed(3);
+          }
+
+          document.documentElement.style.setProperty("--hero-panel-half-w", (curW * 0.5).toFixed(1) + "px");
+          document.documentElement.style.setProperty("--hero-panel-half-h", (curH * 0.5).toFixed(1) + "px");
+
+          var labelOpacity = Math.max(0, 1 - introEased * 1.65);
+          var slideOut = introEased * 44;
+          if (heroLabelLeft && heroLabelRight) {
+            if (isMobile) {
+              heroLabelLeft.style.transform = "translate(-50%, calc(-50% - " + (slideOut * 0.6).toFixed(1) + "px))";
+              heroLabelRight.style.transform = "translate(-50%, calc(-50% + " + (slideOut * 0.6).toFixed(1) + "px))";
+            } else {
+              heroLabelLeft.style.transform = "translate(" + (-slideOut).toFixed(1) + "px, -50%)";
+              heroLabelRight.style.transform = "translate(" + slideOut.toFixed(1) + "px, -50%)";
+            }
+            heroLabelLeft.style.opacity = labelOpacity.toFixed(3);
+            heroLabelRight.style.opacity = labelOpacity.toFixed(3);
+          }
+
+          heroCaret.style.opacity = "0";
+        }
+
+        // Blink ONLY when caret is visible and everything is idle
+        var isMoving =
+          Math.abs(lastVisibleRight - smoothedTextWidth) > 0.4 ||
+          (inStage2 && !typingFinished) ||
+          (!inStage2 && anyLetterVisible);
+
+        if (showCaret && !isMoving) {
+          heroCaret.classList.add("is-blinking");
+        } else {
+          heroCaret.classList.remove("is-blinking");
+        }
+
+        // Reveal Proof section smoothly after typing finishes / near end of track
+        var openP = typingFinished ? clamp01((targetScrollP - 0.78) / 0.22) : 0;
+        proofSection.style.opacity = openP.toFixed(3);
+        proofSection.style.transform = "translateY(" + ((1 - openP) * 40).toFixed(1) + "px)";
+
+        requestAnimationFrame(tickHero);
+      }
+
+      requestAnimationFrame(tickHero);
 
       // Ensure hero video plays muted in slow motion and cycles smoothly through all hero media
       var heroMedia = Array.prototype.slice.call(document.querySelectorAll("#heroRight .hero-video, #heroRight .hero-photo"));
@@ -2260,6 +3093,259 @@
 
       // Initialize Stage 01
       activateStage(0, true);
+    })();
+
+    (function () {
+      var navWrap = document.getElementById("siteNavWrap");
+      var navLinks = document.getElementById("navLinks");
+      var triggers = Array.prototype.slice.call(document.querySelectorAll(".nav-trigger"));
+      var megaPanel = document.getElementById("megaPanel");
+      var megaBackdrop = document.getElementById("megaBackdrop");
+      var panes = Array.prototype.slice.call(document.querySelectorAll(".mega-pane"));
+      var mobileToggle = document.getElementById("navMobileToggle");
+      var mobileDrawer = document.getElementById("mobileMenuDrawer");
+
+      if (!navWrap || !triggers.length || !megaPanel || !megaBackdrop) return;
+
+      var activeMenu = null;
+      var closeTimer = null;
+      var isTouchDevice = window.matchMedia && window.matchMedia("(hover: none)").matches;
+
+      function cancelClose() {
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+      }
+
+      function scheduleClose() {
+        cancelClose();
+        closeTimer = setTimeout(function () {
+          closeMegaMenu();
+        }, 140);
+      }
+
+      function openMegaMenu(menuName) {
+        cancelClose();
+        activeMenu = menuName;
+
+        triggers.forEach(function (btn) {
+          var isMatch = btn.getAttribute("data-menu") === menuName;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-expanded", isMatch ? "true" : "false");
+        });
+
+        panes.forEach(function (pane) {
+          pane.classList.toggle("is-active", pane.getAttribute("data-pane") === menuName);
+        });
+
+        megaPanel.classList.add("is-open");
+        megaBackdrop.classList.add("is-open");
+      }
+
+      function closeMegaMenu() {
+        cancelClose();
+        activeMenu = null;
+        triggers.forEach(function (btn) {
+          btn.classList.remove("is-active");
+          btn.setAttribute("aria-expanded", "false");
+        });
+        panes.forEach(function (pane) {
+          pane.classList.remove("is-active");
+        });
+        megaPanel.classList.remove("is-open");
+        megaBackdrop.classList.remove("is-open");
+      }
+
+      // Desktop hover + click + keyboard
+      triggers.forEach(function (btn, idx) {
+        var menuName = btn.getAttribute("data-menu");
+
+        btn.addEventListener("mouseenter", function () {
+          if (isTouchDevice) return;
+          openMegaMenu(menuName);
+        });
+
+        btn.addEventListener("focus", function () {
+          if (window.innerWidth > 768) {
+            openMegaMenu(menuName);
+          }
+        });
+
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (activeMenu === menuName) {
+            closeMegaMenu();
+          } else {
+            openMegaMenu(menuName);
+          }
+        });
+
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            var nextBtn = triggers[(idx + 1) % triggers.length];
+            nextBtn.focus();
+            openMegaMenu(nextBtn.getAttribute("data-menu"));
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            var prevBtn = triggers[(idx - 1 + triggers.length) % triggers.length];
+            prevBtn.focus();
+            openMegaMenu(prevBtn.getAttribute("data-menu"));
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            openMegaMenu(menuName);
+            var activePane = megaPanel.querySelector(".mega-pane.is-active");
+            var firstLink = activePane && activePane.querySelector(".mega-link");
+            if (firstLink) firstLink.focus();
+          } else if (e.key === "Escape") {
+            closeMegaMenu();
+          }
+        });
+      });
+
+      if (navLinks) {
+        navLinks.addEventListener("mouseleave", function () {
+          if (!isTouchDevice) scheduleClose();
+        });
+        navLinks.addEventListener("mouseenter", cancelClose);
+      }
+
+      megaPanel.addEventListener("mouseenter", cancelClose);
+      megaPanel.addEventListener("mouseleave", function () {
+        if (!isTouchDevice) scheduleClose();
+      });
+
+      megaBackdrop.addEventListener("click", closeMegaMenu);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (activeMenu) {
+            var currentTrigger = triggers.find(function (b) {
+              return b.getAttribute("data-menu") === activeMenu;
+            });
+            closeMegaMenu();
+            if (currentTrigger) currentTrigger.focus();
+          }
+          if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+            closeMobileDrawer();
+            if (mobileToggle) mobileToggle.focus();
+          }
+        }
+      });
+
+      navWrap.addEventListener("focusout", function (e) {
+        setTimeout(function () {
+          if (!navWrap.contains(document.activeElement)) {
+            closeMegaMenu();
+          }
+        }, 10);
+      });
+
+      // Build mobile accordion drawer from existing mega-panes (no duplicated markup)
+      function closeMobileDrawer() {
+        if (!mobileDrawer || !mobileToggle) return;
+        mobileDrawer.classList.remove("is-open");
+        megaBackdrop.classList.remove("is-open");
+        mobileToggle.setAttribute("aria-expanded", "false");
+        mobileToggle.textContent = "Menu";
+      }
+
+      if (mobileToggle && mobileDrawer) {
+        triggers.forEach(function (btn) {
+          var menuName = btn.getAttribute("data-menu");
+          var label = btn.textContent.trim();
+          var sourcePane = megaPanel.querySelector('.mega-pane[data-pane="' + menuName + '"]');
+          if (!sourcePane) return;
+
+          var accItem = document.createElement("div");
+          accItem.className = "mobile-acc-item";
+
+          var accBtn = document.createElement("button");
+          accBtn.type = "button";
+          accBtn.className = "mobile-acc-btn";
+          accBtn.setAttribute("aria-expanded", "false");
+          accBtn.innerHTML = '<span>' + label + '</span><span>+</span>';
+
+          var accPanel = document.createElement("div");
+          accPanel.className = "mobile-acc-panel";
+          accPanel.innerHTML = sourcePane.innerHTML;
+
+          accBtn.addEventListener("click", function () {
+            var isOpen = accPanel.classList.contains("is-open");
+            mobileDrawer.querySelectorAll(".mobile-acc-panel").forEach(function (p) {
+              p.classList.remove("is-open");
+            });
+            mobileDrawer.querySelectorAll(".mobile-acc-btn").forEach(function (b) {
+              b.classList.remove("is-open");
+              b.setAttribute("aria-expanded", "false");
+              b.lastElementChild.textContent = "+";
+            });
+            if (!isOpen) {
+              accPanel.classList.add("is-open");
+              accBtn.classList.add("is-open");
+              accBtn.setAttribute("aria-expanded", "true");
+              accBtn.lastElementChild.textContent = "−";
+            }
+          });
+
+          accItem.appendChild(accBtn);
+          accItem.appendChild(accPanel);
+          mobileDrawer.appendChild(accItem);
+        });
+
+        mobileToggle.addEventListener("click", function () {
+          var isOpen = mobileDrawer.classList.contains("is-open");
+          if (isOpen) {
+            closeMobileDrawer();
+          } else {
+            mobileDrawer.classList.add("is-open");
+            megaBackdrop.classList.add("is-open");
+            mobileToggle.setAttribute("aria-expanded", "true");
+            mobileToggle.textContent = "Close";
+          }
+        });
+      }
+
+      // Close menus on link click & support jumping to a specific workflow stage
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest(".mega-link, .mobile-acc-panel a");
+        if (!link) return;
+        closeMegaMenu();
+        closeMobileDrawer();
+
+        var jumpIdx = link.getAttribute("data-workflow-jump");
+        if (jumpIdx !== null) {
+          var folderBtn = document.querySelector('#workflowFolders .workflow-folder[data-stage-index="' + jumpIdx + '"]');
+          if (folderBtn) {
+            e.preventDefault();
+            folderBtn.click();
+          }
+        }
+      });
+    })();
+
+    (function () {
+      var hubNodes = document.querySelectorAll("[data-hub-node]");
+      if (!hubNodes.length) return;
+
+      hubNodes.forEach(function (node) {
+        var idx = node.getAttribute("data-hub-node");
+        var lineBase = document.querySelector('[data-hub-line="' + idx + '"] .hub-line-base');
+        if (!lineBase) return;
+
+        function activate() {
+          lineBase.classList.add("is-highlighted");
+        }
+        function deactivate() {
+          lineBase.classList.remove("is-highlighted");
+        }
+
+        node.addEventListener("mouseenter", activate);
+        node.addEventListener("mouseleave", deactivate);
+        node.addEventListener("focus", activate);
+        node.addEventListener("blur", deactivate);
+      });
     })();
   </script>
 </body>
