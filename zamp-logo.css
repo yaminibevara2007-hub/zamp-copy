@@ -6,17 +6,20 @@
   position: relative;
   display: block;
   width: 100%;
-  max-width: 780px;
+  max-width: 100%;
   margin: 0 auto;
   background-color: #ffffff;
-  /* Matches the unified dotted symbol + THE RAISE LABS wordmark + vertical shatter room */
-  aspect-ratio: 215 / 26;
+  /* Tall, bold proportions matching the reference footer */
+  aspect-ratio: 190 / 42;
+  min-height: clamp(110px, 16vw, 240px);
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
 }
 
 .zamp-logo-canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;

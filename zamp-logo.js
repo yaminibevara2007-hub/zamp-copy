@@ -12,7 +12,7 @@
 })(typeof window !== "undefined" ? window : this, function () {
   "use strict";
 
-  var PALETTE = ["#d9d9d9", "#838383", "#6eaafe", "#93c5fd", "#7c3aed", "#53233f", "#672b4b", "#3b663a", "#a7b89c", "#111111"];
+  var PALETTE = ["#d9d9d9", "#838383", "#8a3b68", "#c46d9e", "#7c3aed", "#53233f", "#672b4b", "#3b663a", "#a7b89c", "#111111"];
   var COLOR_WEIGHTS = [0, 0, 0, 1, 2, 3, 4, 4, 5, 5, 6, 7, 8, 9];
 
   function sampleCanvasToDots(off, alphaThreshold) {
@@ -62,22 +62,22 @@
       return { cols: 1, rows: 1, dots: [[0, 0, 7]] };
     }
     var off = document.createElement("canvas");
-    off.width = 360;
-    off.height = 40;
+    off.width = 520;
+    off.height = 56;
     var octx = off.getContext("2d");
     if (!octx) {
       return { cols: 1, rows: 1, dots: [[0, 0, 7]] };
     }
     octx.clearRect(0, 0, off.width, off.height);
     octx.fillStyle = "#000000";
-    octx.font = '700 22px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    octx.font = '700 32px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     octx.textBaseline = "middle";
 
     var centerY = Math.floor(off.height / 2);
-    var symHeight = 18;
+    var symHeight = 27;
     var symWidth = 0;
-    var gap = 9;
-    var startX = 6;
+    var gap = 12;
+    var startX = 4;
 
     if (symbolImg && symbolImg.naturalWidth && symbolImg.naturalHeight) {
       symWidth = Math.round(symHeight * (symbolImg.naturalWidth / symbolImg.naturalHeight));
@@ -248,9 +248,9 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Fit wordmark grid cleanly with balanced breathing room for shatter scatter
-      var padX = width * 0.015;
-      var padY = height * 0.15;
+      // Fit wordmark grid cleanly across the full footer width
+      var padX = width * 0.005;
+      var padY = height * 0.08;
       var availW = Math.max(10, width - padX * 2);
       var availH = Math.max(10, height - padY * 2);
 

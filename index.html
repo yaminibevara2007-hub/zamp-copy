@@ -6,10 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Raise Labs — AI Employees for Finance</title>
   <link rel="icon" type="image/png" href="assets/logo-centered-plum.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" />
+    href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i,600i,700i&f[]=erode@400,500,600,700,400i,500i&display=swap" />
   <link rel="stylesheet" href="zamp-logo.css" />
   <style>
     *,
@@ -26,6 +25,9 @@
       --gray: #6b7280;
       --border: #e5e7eb;
       --accent: #7c3aed;
+      --font-display: "Gambetta", Georgia, "Times New Roman", serif;
+      --font-editorial: "Erode", Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     html {
@@ -33,9 +35,10 @@
     }
 
     body {
-      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-family: var(--font-sans);
       font-weight: 400;
       font-style: normal;
+      font-size: 1.05rem;
       background: #fff;
       color: #111;
       line-height: 1.6;
@@ -49,10 +52,15 @@
     }
 
     h1,
-    h2,
-    h3 {
-      font-weight: 700;
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
       font-style: italic;
+    }
+
+    h3 {
+      font-family: var(--font-editorial);
+      font-weight: 600;
     }
 
     /* ─── NAV & MEGA MENU ─── */
@@ -65,15 +73,16 @@
     nav.top-nav {
       position: relative;
       z-index: 125;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.45);
       padding: 0 var(--pad);
       height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .nav-logo {
@@ -277,8 +286,9 @@
     }
 
     .mega-link-title {
-      font-size: 0.94rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
       font-style: italic;
       color: #111111;
       line-height: 1.25;
@@ -286,9 +296,10 @@
     }
 
     .mega-link-desc {
-      font-size: 0.78rem;
+      font-family: var(--font-editorial);
+      font-size: 0.82rem;
       color: var(--gray);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     /* Mobile drawer */
@@ -346,7 +357,7 @@
 
     /* ─── HERO SCROLL WRAPPER ─── */
     .hero-scroll-track {
-      height: 340vh;
+      height: 150vh;
       position: relative;
       width: 100%;
     }
@@ -393,7 +404,8 @@
     .hero-intro-label {
       position: absolute;
       top: 50%;
-      font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+      font-family: var(--font-editorial);
+      font-size: clamp(0.95rem, 1.35vw, 1.15rem);
       font-weight: 500;
       letter-spacing: 0.01em;
       color: var(--gray);
@@ -402,13 +414,13 @@
     }
 
     .hero-intro-label--left {
-      right: calc(50% + var(--hero-panel-half-w, 250px) + clamp(1rem, 2.5vw, 2.25rem));
+      right: calc(50% + var(--hero-panel-half-w, 340px) + clamp(1.1rem, 2.6vw, 2.5rem));
       transform: translateY(-50%);
       text-align: right;
     }
 
     .hero-intro-label--right {
-      left: calc(50% + var(--hero-panel-half-w, 250px) + clamp(1rem, 2.5vw, 2.25rem));
+      left: calc(50% + var(--hero-panel-half-w, 340px) + clamp(1.1rem, 2.6vw, 2.5rem));
       transform: translateY(-50%);
       text-align: left;
     }
@@ -416,10 +428,10 @@
     .hero-right {
       background: linear-gradient(135deg, #0b0718 0%, #1a1038 100%);
       border: 1px solid rgba(124, 58, 237, 0.28);
-      box-shadow: 0 24px 60px rgba(11, 7, 24, 0.24);
-      border-radius: 20px;
-      width: 500px;
-      height: 310px;
+      box-shadow: 0 28px 72px rgba(11, 7, 24, 0.26);
+      border-radius: 22px;
+      width: min(680px, 62vw);
+      height: min(430px, 56vh);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -457,6 +469,7 @@
       display: flex;
       align-items: center;
       pointer-events: none;
+      will-change: transform, opacity;
     }
 
     .hero-headline-h1 {
@@ -465,10 +478,11 @@
       height: 100%;
       display: flex;
       align-items: center;
+      font-family: var(--font-display);
       font-size: clamp(64px, 10.5vw, 210px);
-      font-weight: 700;
+      font-weight: 600;
       font-style: italic;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.03em;
       line-height: 0.9;
       color: #111111;
       margin: 0;
@@ -830,10 +844,13 @@
     .workflow-section {
       border-top: 1px solid var(--border);
       background: #ffffff;
+      margin-top: -18vh;
+      position: relative;
+      z-index: 25;
     }
 
     .workflow-scroll-track {
-      height: 360vh;
+      height: 260vh;
       position: relative;
     }
 
@@ -843,10 +860,10 @@
       min-height: calc(100vh - 56px);
       max-width: var(--max);
       margin: 0 auto;
-      padding: 2.5rem var(--pad);
+      padding: clamp(2rem, 4.5vh, 3.25rem) var(--pad) 2.5rem;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
     .workflow-header {
@@ -863,18 +880,21 @@
     }
 
     .workflow-title {
-      font-size: clamp(1.85rem, 3.4vw, 2.75rem);
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.5vw, 2.85rem);
+      font-weight: 600;
       font-style: italic;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       line-height: 1.15;
       color: #111111;
       margin-bottom: 0.45rem;
     }
 
     .workflow-subtitle {
-      font-size: 0.98rem;
+      font-family: var(--font-editorial);
+      font-size: 1.04rem;
       color: var(--gray);
+      line-height: 1.55;
     }
 
     .workflow-layout {
@@ -952,8 +972,9 @@
     }
 
     .workflow-folder-num {
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
       font-style: italic;
       color: var(--gray);
       line-height: 1.1;
@@ -966,9 +987,9 @@
     }
 
     .workflow-folder-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      font-style: italic;
+      font-family: var(--font-editorial);
+      font-size: 1.08rem;
+      font-weight: 600;
       color: #111111;
       line-height: 1.25;
       transition: color 0.35s ease;
@@ -979,10 +1000,11 @@
     }
 
     .workflow-folder-sub {
-      font-size: 0.8rem;
+      font-family: var(--font-editorial);
+      font-size: 0.86rem;
       color: var(--gray);
       margin-top: 0.22rem;
-      line-height: 1.4;
+      line-height: 1.45;
       transition: color 0.35s ease;
     }
 
@@ -1035,10 +1057,11 @@
     }
 
     .dossier-heading {
-      font-size: clamp(1.75rem, 3vw, 2.4rem);
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.1vw, 2.5rem);
+      font-weight: 600;
       font-style: italic;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       line-height: 1.15;
       color: #111111;
       margin-bottom: 0.9rem;
@@ -1053,8 +1076,9 @@
     }
 
     .dossier-desc {
-      font-size: 1.02rem;
-      line-height: 1.65;
+      font-family: var(--font-editorial);
+      font-size: 1.08rem;
+      line-height: 1.7;
       color: #374151;
       margin-bottom: 1.5rem;
       opacity: 0;
@@ -1069,8 +1093,9 @@
 
     .dossier-highlight {
       display: inline;
+      font-family: var(--font-display);
       color: #111111;
-      font-weight: 700;
+      font-weight: 600;
       font-style: italic;
       padding: 0.04em 0.22em 0.12em;
       border-radius: 4px;
@@ -1110,8 +1135,9 @@
     }
 
     .dossier-deliverable strong {
+      font-family: var(--font-display);
       color: #111111;
-      font-weight: 700;
+      font-weight: 600;
       font-style: italic;
     }
 
@@ -1173,6 +1199,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .workflow-section {
+        margin-top: 0;
+      }
 
       .dossier-heading,
       .dossier-desc,
@@ -1468,7 +1497,7 @@
     .site-footer {
       background: #fff;
       border-top: 1px solid var(--border);
-      padding: 4rem var(--pad) 3rem;
+      padding: clamp(4.5rem, 8vw, 7rem) var(--pad) clamp(2.5rem, 5vw, 4rem);
     }
 
     .footer-inner {
@@ -1476,56 +1505,113 @@
       margin: 0 auto;
     }
 
+    /* Smooth entrance animation when footer enters viewport */
+    .footer-cta,
+    .footer-nav,
+    .footer-bottom {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .footer-nav {
+      transition-delay: 0.08s;
+    }
+
+    .footer-bottom {
+      transition-delay: 0.16s;
+    }
+
+    .site-footer.is-in-view .footer-cta,
+    .site-footer.is-in-view .footer-nav,
+    .site-footer.is-in-view .footer-bottom {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* CTA row above footer nav */
     .footer-cta {
-      padding-bottom: 3rem;
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 3rem;
+      margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
     }
 
     .footer-cta p {
-      font-size: 0.95rem;
+      font-size: 14px;
+      line-height: 1.5;
       color: var(--gray);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-cta-eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 1.15rem;
+    }
+
+    .footer-cta-heading {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-style: italic;
+      color: #111;
+      font-size: clamp(48px, 5vw, 80px);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      max-width: 17ch;
+      margin-bottom: 2rem;
     }
 
     .footer-cta-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.95rem;
+      gap: 0.45rem;
+      font-size: 14px;
       font-weight: 600;
+      letter-spacing: 0.02em;
       color: #111;
       text-decoration: none;
-      border-bottom: 2px solid #111;
-      padding-bottom: 1px;
+      border-bottom: 1.5px solid #111;
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-cta-link:hover {
+      color: #53233f;
+      border-color: #53233f;
+      transform: translateX(3px);
     }
 
     /* Nav columns */
     .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3rem 8%;
-      padding-bottom: 3rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(150px, 1fr));
+      gap: 2.5rem clamp(2rem, 6vw, 5rem);
+      padding-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 3rem;
+      margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
     }
 
     .footer-col h3 {
-      font-size: 0.72rem;
+      font-family: var(--font-sans);
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #111;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.2rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .footer-col h3::before {
       content: "•";
-      font-size: 1.1rem;
+      font-size: 14px;
+      color: #53233f;
     }
 
     .footer-col ul {
@@ -1533,33 +1619,41 @@
     }
 
     .footer-col ul li {
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.72rem;
     }
 
     .footer-col ul li a {
       text-decoration: none;
       color: var(--gray);
-      font-size: 0.9rem;
+      font-size: 15px;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      transition: color 0.15s;
+      gap: 0.45rem;
+      transition: color 0.18s ease, transform 0.18s ease;
     }
 
     .footer-col ul li a:hover {
-      color: #111;
+      color: #53233f;
+      transform: translateX(3px);
     }
 
     .footer-col ul li a::after {
       content: "→";
-      font-size: 0.85rem;
+      font-size: 13px;
+      transition: transform 0.18s ease;
+    }
+
+    .footer-col ul li a:hover::after {
+      transform: translateX(2px);
     }
 
     /* Compact horizontal Raise Labs dotted footer lockup */
     .footer-logo-area {
       display: flex;
       justify-content: center;
-      margin-bottom: 2.5rem;
+      margin: 1rem 0 3.25rem;
     }
 
     /* Bottom bar */
@@ -1570,31 +1664,53 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 0.5rem;
-      font-size: 0.8rem;
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
       color: #9ca3af;
+    }
+
+    @media (max-width: 1024px) {
+      .footer-cta-heading {
+        font-size: clamp(42px, 6vw, 64px);
+      }
+
+      .footer-nav {
+        gap: 2.25rem 2.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .footer-cta,
+      .footer-nav,
+      .footer-bottom {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
       .hero-scroll-track {
-        height: 340vh;
+        height: 150vh;
       }
 
       .hero-intro-label {
-        font-size: 0.78rem;
+        font-size: 0.88rem;
       }
 
       .hero-intro-label--left {
         right: auto;
         left: 50%;
-        top: calc(50% - var(--hero-panel-half-h, 95px) - 1.5rem);
+        top: calc(50% - var(--hero-panel-half-h, 120px) - 1.65rem);
         transform: translate(-50%, -50%);
         text-align: center;
       }
 
       .hero-intro-label--right {
         left: 50%;
-        top: calc(50% + var(--hero-panel-half-h, 95px) + 1.5rem);
+        top: calc(50% + var(--hero-panel-half-h, 120px) + 1.65rem);
         transform: translate(-50%, -50%);
         text-align: center;
       }
@@ -1661,7 +1777,7 @@
       }
 
       .workflow-scroll-track {
-        height: 290vh;
+        height: 220vh;
       }
 
       .workflow-sticky-stage {
@@ -1743,6 +1859,16 @@
       .nav-logo-img {
         height: 26px;
       }
+
+      .footer-cta-heading {
+        font-size: clamp(38px, 10vw, 48px);
+        line-height: 0.98;
+      }
+
+      .footer-nav {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
     }
   </style>
 </head>
@@ -1792,7 +1918,7 @@
           <div class="mega-col-title">Core Capabilities</div>
           <ul class="mega-list">
             <li>
-              <a href="#featuresScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="0">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5h5v5h-5z"/></svg></span>
                 <div>
                   <div class="mega-link-title">Understand</div>
@@ -1801,7 +1927,7 @@
               </a>
             </li>
             <li>
-              <a href="#featuresScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="1">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10l-3-3m3 3l-3 3M20 17H10l3-3m-3 3l3 3"/></svg></span>
                 <div>
                   <div class="mega-link-title">Re-design</div>
@@ -1810,7 +1936,7 @@
               </a>
             </li>
             <li>
-              <a href="#featuresScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="2">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
                 <div>
                   <div class="mega-link-title">Execute</div>
@@ -1819,7 +1945,7 @@
               </a>
             </li>
             <li>
-              <a href="#featuresScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link" data-workflow-jump="3">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg></span>
                 <div>
                   <div class="mega-link-title">Govern</div>
@@ -1876,7 +2002,7 @@
           <div class="mega-col-title">Integrations</div>
           <ul class="mega-list">
             <li>
-              <a href="#integrationsSection" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span>
                 <div>
                   <div class="mega-link-title">Enterprise System Hub</div>
@@ -1903,7 +2029,7 @@
           <div class="mega-col-title">Finance &amp; Operations</div>
           <ul class="mega-list">
             <li>
-              <a href="#proofScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3-5 3V4z"/></svg></span>
                 <div>
                   <div class="mega-link-title">AMGEN</div>
@@ -1912,7 +2038,7 @@
               </a>
             </li>
             <li>
-              <a href="#proofScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16V6h12v10H3zM15 9h4l2 3v4h-6V9z"/></svg></span>
                 <div>
                   <div class="mega-link-title">Uber Freight</div>
@@ -1921,7 +2047,7 @@
               </a>
             </li>
             <li>
-              <a href="#proofScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7zM9 7a3 3 0 0 1 6 0"/></svg></span>
                 <div>
                   <div class="mega-link-title">Instacart</div>
@@ -1936,7 +2062,7 @@
           <div class="mega-col-title">Enterprise &amp; Fintech</div>
           <ul class="mega-list">
             <li>
-              <a href="#proofScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6"/></svg></span>
                 <div>
                   <div class="mega-link-title">Block</div>
@@ -1945,7 +2071,7 @@
               </a>
             </li>
             <li>
-              <a href="#proofScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
                 <div>
                   <div class="mega-link-title">Wio</div>
@@ -1954,7 +2080,7 @@
               </a>
             </li>
             <li>
-              <a href="#proofScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
                 <div>
                   <div class="mega-link-title">Global Top 3 &amp; 5 Pharma</div>
@@ -1990,7 +2116,7 @@
               </a>
             </li>
             <li>
-              <a href="#integrationsSection" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg></span>
                 <div>
                   <div class="mega-link-title">Custom AI Employees</div>
@@ -2014,7 +2140,7 @@
               </a>
             </li>
             <li>
-              <a href="#featuresScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg></span>
                 <div>
                   <div class="mega-link-title">Enterprise Governance</div>
@@ -2032,7 +2158,7 @@
           <div class="mega-col-title">Resources &amp; Perspectives</div>
           <ul class="mega-list">
             <li>
-              <a href="#proofScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 9h6M9 13h6"/></svg></span>
                 <div>
                   <div class="mega-link-title">Case Studies</div>
@@ -2050,7 +2176,7 @@
               </a>
             </li>
             <li>
-              <a href="#featuresScrollTrack" class="mega-link">
+              <a href="#workflowSection" class="mega-link">
                 <span class="mega-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg></span>
                 <div>
                   <div class="mega-link-title">Security &amp; Compliance</div>
@@ -2110,7 +2236,7 @@
         </div>
       </div>
 
-      <div class="hero-headline-wrap">
+      <div class="hero-headline-wrap" id="heroHeadlineWrap">
         <h1 class="hero-headline-h1" id="heroHeadlineH1">
           <span class="sr-only">Are you waiting for AI to improve your business?</span>
           <span class="hero-headline-visual" aria-hidden="true">
@@ -2121,107 +2247,6 @@
       </div>
     </div>
   </div>
-
-  <!-- ═══ SOCIAL PROOF LIST (stops when reached, steps through each row) ═══ -->
-  <div class="proof-scroll-track" id="proofScrollTrack">
-    <div class="proof-sticky-stage">
-      <section class="proof-section" id="proofSection">
-        <p class="proof-label">What our customers achieve</p>
-        <ul class="proof-list" id="proofList">
-          <li>Automated AP invoice processing across <span class="pill blue">AMGEN</span> cutting turnaround time 60%
-          </li>
-          <li>Reduced <span class="pill">Uber Freight</span> carrier audit time from 1 day to 1 hour, 30%
-            lower cost than a BPO</li>
-          <li>Reduced HTA systematic literature reviews from 6 months to 2 weeks for a <span class="pill">Global Top 3
-              pharma</span></li>
-          <li>Filed card chargebacks in under 10 minutes at <span class="pill purple">Wio</span>, missing zero network
-            deadlines</li>
-          <li>Validating website content and tag analytics for launches across 50+ affiliates for a <span
-              class="pill sky">Global Top 5 pharma</span></li>
-          <li>Reduced <span class="pill green">🥕 instacart</span> AP approval times from 2 weeks to 2 days, automating
-            80%
-            of manual work</li>
-          <li>Eliminated 75% of human touchpoints in <span class="pill">⊞ block</span> accounting close process</li>
-        </ul>
-      </section>
-    </div>
-  </div>
-
-  <!-- ═══ FEATURES ═══ -->
-  <section class="features-section">
-    <div class="features-scroll-track" id="featuresScrollTrack">
-      <div class="features-sticky-stage">
-        <p class="features-label">The Raise Labs' self-learning digital employees own the job</p>
-        <div class="features-deck">
-          <div class="feature-row" data-feature-card>
-            <div class="feature-eyebrow">The Raise Labs captures the tacit knowledge in your organization automatically.
-            </div>
-            <div>
-              <h2 class="feature-heading" style="grid-column:auto">Understand</h2>
-              <p class="feature-body">
-                <strong>The Raise Labs captures the tacit knowledge in your organization automatically.</strong>
-                The Raise Labs can learn from people doing the work, historical data from your systems, process
-                documentation, and from
-                people giving it feedback in plain English.
-              </p>
-            </div>
-            <div class="feature-img">
-              <img src="assets/feature-1.jpg" alt="Neural knowledge graph and system connections" />
-            </div>
-          </div>
-
-          <div class="feature-row" data-feature-card>
-            <div class="feature-eyebrow">The Raise Labs doesn't just recommend — it redesigns workflows for you.</div>
-            <div>
-              <h2 class="feature-heading" style="grid-column:auto">Re-design</h2>
-              <p class="feature-body">
-                <strong>Workflows rebuilt from scratch, not patched.</strong>
-                Every process The Raise Labs learns is restructured for maximum automation, eliminating manual handoffs and
-                legacy
-                bottlenecks.
-              </p>
-            </div>
-            <div class="feature-img">
-              <img src="assets/feature-2.jpg"
-                alt="Automation hub workflow from data entry to approval and integration" />
-            </div>
-          </div>
-
-          <div class="feature-row" data-feature-card>
-            <div class="feature-eyebrow">Digital employees that execute — not just surface insights.</div>
-            <div>
-              <h2 class="feature-heading" style="grid-column:auto">Execute</h2>
-              <p class="feature-body">
-                <strong>The Raise Labs acts, not just advises.</strong>
-                Your digital employee completes the task end-to-end: navigating systems, filling forms, filing
-                documents, and
-                escalating only true exceptions.
-              </p>
-            </div>
-            <div class="feature-img">
-              <img src="assets/feature-3.jpg" alt="AI employee executing checklist tasks" />
-            </div>
-          </div>
-
-          <div class="feature-row" data-feature-card>
-            <div class="feature-eyebrow">Built-in financial controls, verification, and auditability at every step.
-            </div>
-            <div>
-              <h2 class="feature-heading" style="grid-column:auto">Govern</h2>
-              <p class="feature-body">
-                <strong>Verified approvals and compliance by design.</strong>
-                The Raise Labs enforces spending policies, multi-currency checks, and complete audit trails automatically
-                across every transaction.
-              </p>
-            </div>
-            <div class="feature-img">
-              <img src="assets/feature-4.jpg" alt="Verified financial governance and policy protection" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ═══ WORKFLOW DOSSIER ═══ -->
   <section class="workflow-section" id="workflowSection" aria-label="Four-stage workflow">
@@ -2312,149 +2337,14 @@
     </div>
   </section>
 
-  <!-- ═══ INTEGRATIONS ═══ -->
-  <section class="integrations-section" id="integrationsSection">
-    <div class="integrations-visual" aria-label="The Raise Labs enterprise integrations hub">
-      <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="hubPulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#873CF5" stop-opacity="0" />
-            <stop offset="50%" stop-color="#873CF5" stop-opacity="0.95" />
-            <stop offset="100%" stop-color="#5424B8" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <g data-hub-line="0">
-          <path d="M 50 10 Q 50 27 50 50" class="hub-line-base" />
-          <path d="M 50 10 Q 50 27 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
-            style="animation-delay:0s" />
-        </g>
-        <g data-hub-line="1">
-          <path d="M 16 20 Q 34 33 50 50" class="hub-line-base" />
-          <path d="M 16 20 Q 34 33 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
-            style="animation-delay:0.4s" />
-        </g>
-        <g data-hub-line="2">
-          <path d="M 84 20 Q 66 33 50 50" class="hub-line-base" />
-          <path d="M 84 20 Q 66 33 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
-            style="animation-delay:0.8s" />
-        </g>
-        <g data-hub-line="3">
-          <path d="M 10 52 Q 30 50 50 50" class="hub-line-base" />
-          <path d="M 10 52 Q 30 50 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
-            style="animation-delay:1.2s" />
-        </g>
-        <g data-hub-line="4">
-          <path d="M 90 52 Q 70 50 50 50" class="hub-line-base" />
-          <path d="M 90 52 Q 70 50 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
-            style="animation-delay:1.6s" />
-        </g>
-        <g data-hub-line="5">
-          <path d="M 17 82 Q 34 67 50 50" class="hub-line-base" />
-          <path d="M 17 82 Q 34 67 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
-            style="animation-delay:0.6s" />
-        </g>
-        <g data-hub-line="6">
-          <path d="M 50 90 Q 50 73 50 50" class="hub-line-base" />
-          <path d="M 50 90 Q 50 73 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
-            style="animation-delay:1s" />
-        </g>
-        <g data-hub-line="7">
-          <path d="M 83 82 Q 66 67 50 50" class="hub-line-base" />
-          <path d="M 83 82 Q 66 67 50 50" class="hub-line-pulse" stroke="url(#hubPulseGrad)"
-            style="animation-delay:1.4s" />
-        </g>
-      </svg>
-
-      <div class="hub-center">
-        <div class="hub-center-sheen" aria-hidden="true"></div>
-        <img src="assets/logo-centered-white.png" alt="The Raise Labs" class="hub-center-logo" />
-      </div>
-
-      <!-- 0: Oracle -->
-      <div class="hub-node" data-hub-node="0" tabindex="0" role="img" aria-label="Oracle" style="left:50%; top:10%; animation-delay:0s">
-        <svg class="hub-brand-svg" viewBox="0 0 80 28" aria-hidden="true">
-          <rect x="16" y="3" width="48" height="14" rx="7" fill="none" stroke="#C74634" stroke-width="3.2" />
-          <text x="40" y="25.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" letter-spacing="0.8" fill="#C74634">ORACLE</text>
-        </svg>
-      </div>
-
-      <!-- 1: SAP -->
-      <div class="hub-node" data-hub-node="1" tabindex="0" role="img" aria-label="SAP" style="left:16%; top:20%; animation-delay:0.4s">
-        <svg class="hub-brand-svg" viewBox="0 0 64 32" aria-hidden="true">
-          <polygon points="4,4 60,4 46,28 4,28" fill="#008FD3" />
-          <text x="27" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="900" fill="#ffffff">SAP</text>
-        </svg>
-      </div>
-
-      <!-- 2: ServiceNow -->
-      <div class="hub-node" data-hub-node="2" tabindex="0" role="img" aria-label="ServiceNow" style="left:84%; top:20%; animation-delay:0.8s">
-        <svg class="hub-brand-svg" viewBox="0 0 84 32" aria-hidden="true">
-          <circle cx="42" cy="11" r="7.5" fill="none" stroke="#032D42" stroke-width="3" />
-          <circle cx="42" cy="11" r="3.4" fill="#62D84E" />
-          <text x="42" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#032D42">servicenow</text>
-        </svg>
-      </div>
-
-      <!-- 3: Workday -->
-      <div class="hub-node" data-hub-node="3" tabindex="0" role="img" aria-label="Workday" style="left:10%; top:52%; animation-delay:1.2s">
-        <svg class="hub-brand-svg" viewBox="0 0 76 32" aria-hidden="true">
-          <path d="M22 14a16 12 0 0 1 32 0" fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" />
-          <text x="38" y="26.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#005CB9">workday</text>
-        </svg>
-      </div>
-
-      <!-- 4: NetSuite -->
-      <div class="hub-node" data-hub-node="4" tabindex="0" role="img" aria-label="NetSuite" style="left:90%; top:52%; animation-delay:1.6s">
-        <svg class="hub-brand-svg" viewBox="0 0 78 32" aria-hidden="true">
-          <rect x="29" y="2" width="20" height="14" rx="2.5" fill="#1A4D80" />
-          <path d="M34 12V6l10 6V6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="39" y="27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#1A4D80">NetSuite</text>
-        </svg>
-      </div>
-
-      <!-- 5: Salesforce -->
-      <div class="hub-node" data-hub-node="5" tabindex="0" role="img" aria-label="Salesforce" style="left:17%; top:82%; animation-delay:0.6s">
-        <svg class="hub-brand-svg" viewBox="0 0 76 36" aria-hidden="true">
-          <path d="M30 8a6.8 6.8 0 0 1 12.4 2.2A5.4 5.4 0 0 1 46 20a5.6 5.6 0 0 1-5 5.4H24.5A5.6 5.6 0 0 1 22.8 14.4 6.2 6.2 0 0 1 30 8Z" fill="#00A1E0" />
-          <text x="35" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="5.6" font-weight="700" font-style="italic" fill="#ffffff">salesforce</text>
-        </svg>
-      </div>
-
-      <!-- 6: Coupa -->
-      <div class="hub-node" data-hub-node="6" tabindex="0" role="img" aria-label="Coupa" style="left:50%; top:90%; animation-delay:1s">
-        <svg class="hub-brand-svg" viewBox="0 0 72 30" aria-hidden="true">
-          <path d="M22 15a6 6 0 1 1 4.2-10.2" fill="none" stroke="#0072CE" stroke-width="3" stroke-linecap="round" />
-          <text x="44" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0072CE">coupa</text>
-        </svg>
-      </div>
-
-      <!-- 7: Stripe -->
-      <div class="hub-node" data-hub-node="7" tabindex="0" role="img" aria-label="Stripe" style="left:83%; top:82%; animation-delay:1.4s">
-        <svg class="hub-brand-svg" viewBox="0 0 72 28" aria-hidden="true">
-          <text x="36" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="900" letter-spacing="-0.6" fill="#635BFF">stripe</text>
-        </svg>
-      </div>
-    </div>
-    <div class="integrations-content">
-      <h2>The Raise Labs connects to all your existing systems seamlessly</h2>
-      <ul class="check-list">
-        <li>No implementation effort from your engineering team</li>
-        <li>Works through any interface: browser, desktop, API, or SFTP</li>
-        <li>Agents navigate legacy terminals and desktop apps like a person would</li>
-        <li>Custom integrations built automatically for internal systems</li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ═══ FOOTER ═══ -->
   <footer class="site-footer" id="siteFooter">
     <div class="footer-inner">
 
       <!-- CTA above nav -->
       <div class="footer-cta">
-        <p>VELOCITY IS SURVIVAL</p>
-        <p style="color:#111;font-size:1.05rem;margin-bottom:1rem">Hand the rest to an AI employee that runs it
-          end-to-end</p>
+        <p class="footer-cta-eyebrow">VELOCITY IS SURVIVAL</p>
+        <h2 class="footer-cta-heading">Hand the rest to an AI employee that runs it end-to-end</h2>
         <a href="#" class="footer-cta-link">BOOK DEMO →</a>
       </div>
 
@@ -2491,7 +2381,9 @@
 
       <!-- Unified dotted particle Raise Labs logo (symbol + readable wordmark) -->
       <div class="footer-logo-area">
-        <div class="zamp-logo-wrap" data-zamp-logo data-symbol-src="assets/logo-symbol-plum.png" data-wordmark="THE RAISE LABS" role="img" aria-label="The Raise Labs"></div>
+        <div class="zamp-logo-wrap" data-zamp-logo data-symbol-src="assets/logo-symbol-plum.png" data-wordmark="THE RAISE LABS" role="img" aria-label="The Raise Labs">
+          <img src="assets/logo-horizontal-plum.png" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;visibility:hidden;pointer-events:none;" />
+        </div>
       </div>
 
       <div class="footer-bottom">
@@ -2505,12 +2397,19 @@
   <script src="zamp-logo.js"></script>
   <script>
     (function () {
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
+      }
+
       var HEADLINE_TEXT = "Are you waiting for AI to improve your business?";
-      var INTRO_END = 0.30;
-      var TYPING_DURATION_MS = 7000;
-      var LETTER_FADE_SEC = 0.5;
-      var SCROLL_LERP = 0.08;
-      var RAIL_LERP = 0.1;
+      var INTRO_END = 0.48;
+      var TYPING_DURATION_MS = 4800;
+      var LETTER_FADE_SEC = 0.34;
+      var SCROLL_LERP = 0.09;
+      var RAIL_LERP = 0.12;
 
       var track = document.getElementById("heroScrollTrack");
       var stickyWrapper = document.getElementById("heroStickyWrapper");
@@ -2518,16 +2417,13 @@
       var heroPanelSolid = document.getElementById("heroPanelSolid");
       var heroLabelLeft = document.getElementById("heroLabelLeft");
       var heroLabelRight = document.getElementById("heroLabelRight");
+      var heroHeadlineWrap = document.getElementById("heroHeadlineWrap");
       var heroHeadlineH1 = document.getElementById("heroHeadlineH1");
       var heroTextRail = document.getElementById("heroTextRail");
       var heroCaret = document.getElementById("heroCaret");
-      var proofTrack = document.getElementById("proofScrollTrack");
-      var proofSection = document.getElementById("proofSection");
-      var proofItems = document.querySelectorAll("#proofList li");
-      var featuresTrack = document.getElementById("featuresScrollTrack");
-      var featureCards = document.querySelectorAll("[data-feature-card]");
+      var workflowSection = document.getElementById("workflowSection");
 
-      if (!track || !stickyWrapper || !heroRight || !heroHeadlineH1 || !heroTextRail || !heroCaret || !proofSection) return;
+      if (!track || !stickyWrapper || !heroRight || !heroHeadlineH1 || !heroTextRail || !heroCaret) return;
 
       // Build word-wrapped spans with one span per character
       var tokens = [];
@@ -2581,51 +2477,6 @@
         return -(Math.cos(Math.PI * t) - 1) / 2;
       }
 
-      function updateProofHighlight() {
-        if (!proofItems || !proofItems.length) return;
-        var bestIdx = -1;
-
-        if (proofTrack) {
-          var pRect = proofTrack.getBoundingClientRect();
-          var pScrollable = Math.max(1, proofTrack.offsetHeight - window.innerHeight);
-          var pp = clamp01(-pRect.top / pScrollable);
-          if (pRect.top <= window.innerHeight * 0.5 && pRect.bottom >= 0) {
-            bestIdx = Math.min(proofItems.length - 1, Math.floor(pp * proofItems.length));
-          }
-        }
-
-        for (var j = 0; j < proofItems.length; j++) {
-          proofItems[j].classList.toggle("active", j === bestIdx);
-        }
-      }
-
-      function updateFeaturesDeck() {
-        if (!featuresTrack || !featureCards || !featureCards.length) return;
-
-        var fRect = featuresTrack.getBoundingClientRect();
-        var fScrollable = Math.max(1, featuresTrack.offsetHeight - window.innerHeight);
-        var fp = clamp01(-fRect.top / fScrollable);
-        var count = featureCards.length;
-        var seg = 1 / Math.max(1, count - 1);
-
-        for (var i = 0; i < count; i++) {
-          var card = featureCards[i];
-          var enterT = i === 0 ? 1 : clamp01((fp - (i - 1) * seg) / seg);
-          var coverT = i < count - 1 ? clamp01((fp - i * seg) / seg) : 0;
-
-          card.style.zIndex = String(i + 1);
-          if (i === 0) {
-            card.style.transform = "scale(" + (1 - coverT * 0.04).toFixed(4) + ")";
-            card.style.opacity = (1 - coverT * 0.65).toFixed(3);
-          } else {
-            var y = (1 - enterT) * 105;
-            var s = 1 - coverT * 0.04;
-            card.style.transform = "translateY(" + y.toFixed(2) + "%) scale(" + s.toFixed(4) + ")";
-            card.style.opacity = (enterT > 0.005 ? 1 - coverT * 0.65 : 0).toFixed(3);
-          }
-        }
-      }
-
       // Hero animation state
       var targetScrollP = 0;
       var smoothedScrollP = 0;
@@ -2637,8 +2488,6 @@
 
       function updateScrollEffects() {
         scrollTicking = false;
-        updateProofHighlight();
-        updateFeaturesDeck();
 
         var rect = track.getBoundingClientRect();
         var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
@@ -2697,7 +2546,7 @@
           }
         }
 
-        // Keep stage pinned until typing finishes, even on fast scroll
+        // Hold scroll at the end of hero track until typing completes, then allow moving to next section
         var trackRect = track.getBoundingClientRect();
         var shouldForcePin =
           typingStarted &&
@@ -2706,9 +2555,14 @@
           trackRect.bottom <= vh;
         stickyWrapper.classList.toggle("is-fixed-pin", shouldForcePin);
 
-        // Visible letter count with gentle sine ease over ~7s
+        if (shouldForcePin && trackRect.bottom < vh - 1) {
+          var clampEndY = window.scrollY + trackRect.bottom - vh;
+          window.scrollTo(0, Math.max(0, clampEndY));
+        }
+
+        // Visible letter count with smooth easeInOutCubic over ~4.8s
         var typingNorm = clamp01(typingElapsedMs / TYPING_DURATION_MS);
-        var easedTyping = easeInOutSine(typingNorm);
+        var easedTyping = easeInOutCubic(typingNorm);
         var targetCharCount = Math.round(easedTyping * tokens.length);
 
         var fadeStep = dtSec / LETTER_FADE_SEC;
@@ -2756,11 +2610,11 @@
           if (heroLabelRight) heroLabelRight.style.opacity = "0";
           heroCaret.style.opacity = "1";
         } else {
-          var startW = isMobile ? Math.min(300, vw * 0.72) : Math.min(500, vw * 0.52);
-          var startH = isMobile ? Math.min(190, vh * 0.28) : Math.min(310, vh * 0.42);
+          var startW = isMobile ? Math.min(360, vw * 0.84) : Math.min(680, vw * 0.62);
+          var startH = isMobile ? Math.min(240, vh * 0.36) : Math.min(430, vh * 0.56);
           var curW = lerp(startW, caretW, introEased);
           var curH = lerp(startH, caretH, introEased);
-          var curR = lerp(20, 1.5, introEased);
+          var curR = lerp(22, 1.5, introEased);
 
           heroRight.style.width = curW.toFixed(2) + "px";
           heroRight.style.height = curH.toFixed(2) + "px";
@@ -2802,10 +2656,17 @@
           heroCaret.classList.remove("is-blinking");
         }
 
-        // Reveal Proof section smoothly after typing finishes / near end of track
-        var openP = typingFinished ? clamp01((targetScrollP - 0.78) / 0.22) : 0;
-        proofSection.style.opacity = openP.toFixed(3);
-        proofSection.style.transform = "translateY(" + ((1 - openP) * 40).toFixed(1) + "px)";
+        // After typing finishes, next scroll moves the headline upward and reveals the next section immediately
+        var exitRaw = typingFinished ? clamp01((smoothedScrollP - INTRO_END) / Math.max(0.05, 1 - INTRO_END)) : 0;
+        var exitEased = easeInOutCubic(exitRaw);
+        if (heroHeadlineWrap) {
+          heroHeadlineWrap.style.transform = "translate3d(0, " + (-exitEased * 110).toFixed(1) + "px, 0)";
+          heroHeadlineWrap.style.opacity = "1";
+        }
+        if (workflowSection) {
+          workflowSection.style.opacity = (0.45 + exitEased * 0.55).toFixed(3);
+          workflowSection.style.transform = "translateY(" + ((1 - exitEased) * 24).toFixed(1) + "px)";
+        }
 
         requestAnimationFrame(tickHero);
       }
@@ -3056,8 +2917,9 @@
         if (Date.now() < suppressScrollUntil) return;
 
         var rect = track.getBoundingClientRect();
-        var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-        var progress = Math.max(0, Math.min(0.9999, -rect.top / scrollable));
+        var stickyH = Math.max(1, window.innerHeight - 56);
+        var scrollable = Math.max(1, track.offsetHeight - stickyH);
+        var progress = Math.max(0, Math.min(0.9999, (56 - rect.top) / scrollable));
         var targetIdx = Math.min(WORKFLOW_STAGES.length - 1, Math.floor(progress * WORKFLOW_STAGES.length));
 
         if (rect.top > window.innerHeight * 0.6) {
@@ -3326,26 +3188,25 @@
     })();
 
     (function () {
-      var hubNodes = document.querySelectorAll("[data-hub-node]");
-      if (!hubNodes.length) return;
+      var footerEl = document.getElementById("siteFooter");
+      if (!footerEl) return;
 
-      hubNodes.forEach(function (node) {
-        var idx = node.getAttribute("data-hub-node");
-        var lineBase = document.querySelector('[data-hub-line="' + idx + '"] .hub-line-base');
-        if (!lineBase) return;
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion || typeof IntersectionObserver === "undefined") {
+        footerEl.classList.add("is-in-view");
+        return;
+      }
 
-        function activate() {
-          lineBase.classList.add("is-highlighted");
-        }
-        function deactivate() {
-          lineBase.classList.remove("is-highlighted");
-        }
+      var footerObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            footerEl.classList.add("is-in-view");
+            footerObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.12 });
 
-        node.addEventListener("mouseenter", activate);
-        node.addEventListener("mouseleave", deactivate);
-        node.addEventListener("focus", activate);
-        node.addEventListener("blur", deactivate);
-      });
+      footerObserver.observe(footerEl);
     })();
   </script>
 </body>
